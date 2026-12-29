@@ -1,0 +1,17 @@
+# OS & editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Secrets & local environment variables (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+
+# Temporary scratch & logs
+/tmp/
+*.log
