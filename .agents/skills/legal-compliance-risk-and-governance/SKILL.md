@@ -14,11 +14,10 @@ Provides rigorous analytical preparation, clause-level issue spotting, and opera
 
 ## 2. Current-World Data Privacy & AI Governance Baseline (Late-2026)
 
-- **Indonesia Personal Data Protection (`UU PDP No. 27/2022` + `PP No. 33/2026`)**: `UU PDP` is already in force; `PP No. 33/2026` was enacted July 16, 2026 and takes effect January 16, 2027. Requires lawful basis mapping, Data Protection Impact Assessments (`DPIA`) for high-risk processing, technical access/encryption logs, and **mandatory written breach notification within `3 x 24 hours`** (consecutive hours, not working days) to both affected data subjects and the authority once the protection failure is established.
-- **EU GDPR (`Regulation 2016/679`)**: Lawful basis (`Art. 6`), data minimization, RoPA, DPAs/SCCs for cross-border transfers, `72-hour` supervisory breach reporting (`Art. 33`).
-- **EU AI Act (`Regulation 2024/1689` as amended by Digital Omnibus `Regulation 2026/1744` of July 27, 2026)**:
-  - *In force*: Prohibited practices & `Art. 4` AI literacy (Feb 2025); GPAI model obligations (Aug 2025); **`Art. 50` Transparency & synthetic-media/chatbot disclosure rules (Aug 2, 2026)**, with the `Art. 50(2)` machine-readable marking grace period for systems already on the market having ended Dec 2, 2026; CSAM/non-consensual deepfake prohibitions (Dec 2, 2026).
-  - *Deferred High-Risk deadlines*: Annex III standalone high-risk systems (`Dec 2, 2027`); Annex I product-embedded high-risk AI (`Aug 2, 2028`).
+- [Indonesia’s Law 27/2022](https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/crc32/) already requires a controller to give written notice of a personal data protection failure to the data subject and the institution within 3 × 24 hours (Art. 46). Public notice is also required in certain cases. High-risk processing requires an impact assessment (Art. 34). [Kendal’s government reports](https://kendalkab.go.id/berita/perkuat-tata-kelola-keamanan-spbe-dan-kesiapan-pdp-diskominfo-kendal-gelar-asistensi-manajemen-risiko-bersama-bssn) that implementing regulation PP 33/2026 takes effect on 16 January 2027. Confirm its text and current notification channel with local counsel.
+- Under [GDPR Arts. 33–34](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/), a processor informs the controller without undue delay. A controller informs the competent authority without undue delay and, where feasible, within 72 hours of awareness unless risk to individuals is unlikely. Explain delay, document breaches and assess communication to individuals separately for likely high risk, subject to exceptions. Also review lawful basis, minimization, processing contracts and international transfer mechanisms.
+- **EU AI Act.** [Regulation 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) is dated 8 July 2026 and entered into force on 27 July. Article 50 generally applies from 2 August 2026. Providers of covered synthetic-content systems placed on the market before that day had until 2 December 2026 for Art. 50(2) marking. The amended Art. 113 phases in Chapter III sections 1–3 on 2 December 2027 for Art. 6(2) / Annex III and 2 August 2028 for Art. 6(1) / Annex I. Check the role, exclusions and Art. 111 transition for existing systems.
+
   - *Operational Management*: Pair statutory compliance with **ISO/IEC 42001** (AI Management System) and **NIST AI RMF (`AI 100-1` / `AI 600-1`)**, noting `ISO/IEC 42001` is certifiable governance best practice rather than automatic EU presumption of conformity.
 
 ## 3. Contract Clause Audit & Enterprise Risk Matrix (`ISO 31000`)
@@ -31,7 +30,7 @@ Provides rigorous analytical preparation, clause-level issue spotting, and opera
 Include clearly on every legal, tax, or regulatory deliverable:
 > *Prepared as structured operational and analytical issue-spotting—not formal legal advice. Confirm binding interpretations and final contract language with licensed counsel in the governing jurisdiction.*
 
-- **Practitioner Trap & Fix (`Cases 24 & 28`)**: Delaying breach escalation 9 days "until forensics finish" violates Indonesia `UU PDP PP 33/2026` (`3 x 24h`) and `GDPR` (`72h`) statutory clocks—escalate to counsel within `< 2h` of reasonable certainty and track `EU AI Act Art. 50` & contract auto-renewal notice deadlines ([`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md)).
+- **Cases 24 and 28.** Begin legal triage alongside incident response. Log awareness times, applicable regimes, recipients, decisions, deadlines and follow-up evidence. Avoid waiting for final forensics. See the [casebook](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
 
 ## 5. Verification Checklist
 

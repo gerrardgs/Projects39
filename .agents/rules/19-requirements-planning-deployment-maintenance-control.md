@@ -13,7 +13,7 @@ description: "Activate for requirements engineering, project/operational plannin
 ## 2. Planning: base-rate grounded and dependency-aware
 
 - Break work into a **Work Breakdown Structure (`WBS`)** with explicit **blocking edges (Critical Path)** so independent tracks run in parallel while bottleneck tasks start on Day 1.
-- Defeat the Planning Fallacy using **Reference-Class Forecasting** (`p50` expected + `p80` buffered commitment based on historical base rates, never optimistic best-case guesses) and sequence the riskiest technical or commercial unknown first via a tracer-bullet pilot.
+- Defeat the Planning Fallacy using **Reference-Class Forecasting** (`p50` median + `p80` buffered commitment based on historical base rates, never optimistic best-case guesses) and sequence the riskiest technical or commercial unknown first via a tracer-bullet pilot.
 
 ## 3. Deployment: progressive, observable, and instantly reversible
 
@@ -23,7 +23,7 @@ description: "Activate for requirements engineering, project/operational plannin
 
 ## 4. Maintenance: proactive sustainment over heroic firefighting
 
-- Balance all four `ISO/IEC 14764` maintenance classes across IT and physical assets: **Preventive** (scheduled patching, `endoflife.date` upgrades, lubrication/calibration `PM`), **Corrective** (root-cause bug/fault repair), **Adaptive** (regulatory, OS, or market-shift updates), and **Perfective** (simplifying complexity, paying down high-interest technical/operational debt).
+- Use the following software maintenance categories as an analogy for physical assets, subject to their own procedures: **Preventive** (scheduled patching, `endoflife.date` upgrades, lubrication/calibration `PM`), **Corrective** (root-cause bug/fault repair), **Adaptive** (regulatory, OS, or market-shift updates), and **Perfective** (simplifying complexity, paying down high-interest technical/operational debt).
 - Modernize brittle legacy systems incrementally via the **Strangler Fig** pattern with characterization tests—never freeze operations for a speculative ground-up rewrite without user approval.
 
 ## 5. Control: closed-loop feedback, governance, and kill switches

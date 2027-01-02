@@ -2,6 +2,30 @@
 
 All notable additions, audits, and verified enhancements to **Projects 39** are documented in this file.
 
+## Unreleased — 2027-01-02
+
+- Added the [automation lab](.agents/skills/automation-and-personal-systems/references/automation-and-migration-lab.md) and [ten review prompts](docs/PROMPT-LIBRARY.md#13-prompts-for-review-decisions-and-learning). The offline library now includes five tutorial links, two repository leads and ten prompt exercises. The lab checks duplicate delivery and saved migration results without connecting external services.
+
+## Unreleased — 2026-12-31
+
+- Connected rules 03, 11 and 15 and [prompt 1.7](docs/PROMPT-LIBRARY.md#17-refresh-a-saved-reference-and-test-a-new-idea) to a [source review guide](.agents/skills/data-research-and-intelligence/references/source-refresh.md). The offline library, saved worksheets and `--brief` command include dated findings, citations, original exercises and prompts to check what changed.
+
+- Added a [practice guide](.agents/skills/hardskills-accelerated-learning/references/practice-and-case-study-guide.md), [offline library](.agents/skills/hardskills-accelerated-learning/assets/practice/index.html) and [terminal search](scripts/practice.py). The 380 entries include public roadmap.sh links, practice and troubleshooting directories, and original Projects 39 material. The 45 exercises connect all 36 skills to the existing casebook. Updated rule 11 and coaching prompts 12.9–12.10.
+
+- Added [AI workflow fundamentals](.agents/skills/automation-and-personal-systems/references/ai-workflow-fundamentals.md) and [clean code fundamentals](.agents/skills/software-development-lifecycle/references/clean-code-fundamentals.md). Both use the same fictional shipping policy. The first guide tests customer drafts and the second checks a refactor with executable Python examples.
+
+- Added a [social-post intake guide](.agents/skills/agent-harness-setup-guardrails-and-subagents/references/social-skill-intake.md), a review form and a register mapping 78 recommendations to 16 existing skills. No third-party tools were installed.
+
+## Unreleased — 2026-12-30
+
+- Added a [task selector and payback example](README.md#start-with-one-task) and [repeatable checks](docs/CONTRIBUTING.md#3-run-the-checks) for the guides, catalogs, prompts and worked examples.
+- Updated the [hiring guide](docs/RECRUITMENT-INTERVIEW-PSYCHOTEST-AND-CASE-PLAYBOOK.md) to distinguish the [EEOC’s December vote](https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures) from the effective date. Added the wideband audio test result and clarified the scope of accessibility checks.
+- Clarified evidence requirements, client permissions, MCP authorization and study schedules. The portable instructions now ask for the actual delivery specification.
+
+- Corrected platform permissions, automation timing, risk and finance examples, measurement checks, credential costs, test formats and legal scope. See the [review limits](docs/RESEARCH-AND-AUDIT-SYNTHESIS.md).
+- [ISO](https://www.iso.org/standard/9001) lists publication of ISO 9001:2026 on 16 September. Transition requirements remain outside this review. The [EU amendment](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) was consulted directly for the revised baseline.
+- The notes below describe earlier versions. Current evidence and caveats appear in the linked guides.
+
 ## [1.0.1] — 2026-12-29
 
 ### Corrected

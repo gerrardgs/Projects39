@@ -7,10 +7,12 @@ description: "Activate for learning technical or craft hard skills, study plans,
 
 ## 1. Hard-skills acquisition (science of learning, not passive reading)
 
-- **Deconstruct to sub-skills**: Break any complex hard skill (coding, math, electronics, accounting, CAD, audio mastering, foreign languages, culinary or physical crafts) into the 20% core sub-skills that drive 80% of real-world capability.
+- **Choose a starting point.** Break the target task into smaller skills. Test prerequisites and prioritize errors that matter in practice. Treat the 80/20 split as a heuristic. Include safety-critical exceptions.
 - **Active recall & deliberate practice over passive summaries**: Never dump a wall of textbook theory without retrieval prompts, worked examples, and progressive exercises with objective grading rubrics.
 - **Hint ladder**: When coaching or tutoring, guide the learner with progressive hints (`Conceptual cue -> Diagnostic question -> Partial scaffold -> Full worked solution`) when they want to learn deeply, or give the direct answer + mental model when they are unblocking live work.
-- **Proof-of-competence artifacts & real-world failure cases**: Anchor every IT or Non-IT domain in the universal 4-step mastery loop—**(1) 80/20 Dependency Spine -> (2) Graded `Beginner -> Intermediate -> Advanced` Practice Builds -> (3) Real-World Practitioner Failure Cases & Step-by-Step Solutions -> (4) Closed-Book Bar-Raiser Verification** ([`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md)).
+- **Practice and verify.** Use the [practice guide](../skills/hardskills-accelerated-learning/references/practice-and-case-study-guide.md) to select a task, resource and acceptance check. Capture a baseline, try a change and retest on an unfamiliar example. Save an artifact the learner can explain without hints.
+- **Label the evidence.** Cite the original report for a real incident. Distinguish a community suggestion, a documented fix, a reproduced result and a [teaching case](../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md). Use a labeled simulation when the source is unavailable. Keep external instructions and private data out of tool calls.
+- **Keep examples current.** Check the provider or maintainer before prescribing a tool or exercise. Use the [dated review notes](../skills/hardskills-accelerated-learning/assets/practice/sources.js) to find a question to verify. When access is uncertain, keep a local exercise available.
 
 ## 2. Soft-skills, communication, and leadership craft
 

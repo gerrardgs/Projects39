@@ -1,35 +1,36 @@
 # 08. Advanced Antigravity APIs, MCP Apps, UI Pills, Custom Themes & Cross-Agent Migration
 
-This playbook documents five power-user capabilities built directly into Google Antigravity's Language Server and plugin runtime that most users never discover on their own.
+Check the client and build before applying these examples. The local API and URI examples below remain unverified. Use documented commands for routine operations.
 
 ---
 
-## 1. Programmatic Local Conversation API (`ConversationService`)
+## 1. Unverified local conversation API (`ConversationService`)
 
-Shell scripts, local automations, and plugins running inside Antigravity can create, query, tag, pin, star, archive, or clean up conversations over Connect HTTP+JSON using the auto-injected `ANTIGRAVITY_LS_ADDRESS`, `ANTIGRAVITY_CSRF_TOKEN`, `ANTIGRAVITY_CONVERSATION_ID`, and `ANTIGRAVITY_PROJECT_ID` environment variables:
+For local inventory, `agy help conversations` in CLI 1.6.4 documents `agy conversations list`. Conversation listings may include private titles. Avoid sharing them or deleting transcripts without permission.
 
-```bash
-# List the 10 most recent non-archived conversations
-curl -sS -X POST \
-  "http://$ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/ListConversations" \
-  -H "Content-Type: application/json" \
-  -H "Connect-Protocol-Version: 1" \
-  -H "x-antigravity-csrf-token: $ANTIGRAVITY_CSRF_TOKEN" \
-  -d '{"pageSize": 10, "includeArchived": false}'
+**Unverified implementation example.** Check an authorized, version-matched developer reference before relying on any endpoint, token, method or payload below. Never pass a token to an unverified address, expose it on a command line or copy it into a prompt.
+
+```text
+POST /product.v1.ConversationService/ListConversations
+Content-Type: application/json
+Connect-Protocol-Version: 1
+
+{"pageSize": 10, "includeArchived": false}
 ```
 
-- **Available RPC Methods**: `CreateConversation` (pass `"projectId": "$ANTIGRAVITY_PROJECT_ID"`, `"model": "flash" | "flash_lite" | "pro"`, `"tags": [...]`, and optional initial `"prompt": [{"text": "..."}]`), `ListConversations`, `GetConversation` (returns `RUN_STATE_IDLE | RUN_STATE_RUNNING | RUN_STATE_CANCELLING`), `UpdateConversation` (`title`, `pinned`, `starred`, `archived`, `tags`, `conversationGroupId`), and `DeleteConversation` (irreversible—prefer `"archived": true` to preserve transcripts!).
+- **Unverified method names**: `CreateConversation` (pass `"projectId": "$ANTIGRAVITY_PROJECT_ID"`, `"model": "flash" | "flash_lite" | "pro"`, `"tags": [...]`, and optional initial `"prompt": [{"text": "..."}]`), `ListConversations`, `GetConversation` (returns `RUN_STATE_IDLE | RUN_STATE_RUNNING | RUN_STATE_CANCELLING`), `UpdateConversation` (`title`, `pinned`, `starred`, `archived`, `tags`, `conversationGroupId`), and `DeleteConversation` (irreversible—prefer `"archived": true` to preserve transcripts!).
 - **Guardrail**: Never use `ConversationService` inside an active turn to spawn subagents—use native `invoke_subagent` and `send_message` for in-turn delegation.
 
 ---
 
 ## 2. Interactive MCP Apps (`ui://` & SEP-1865 `@modelcontextprotocol/ext-apps`)
 
-Beyond text-returning MCP tools, Antigravity implements **MCP Apps**: MCP tools whose results render as live, bidirectional interactive applications inline in chat, as tabs in the auxiliary side pane (`aux_pane`), or full-page from the left sidebar (`global`):
+The [Antigravity App](https://antigravity.google/docs/mcp-apps.md) supports **MCP Apps**: MCP tools whose results render as live, bidirectional interactive applications inline in chat, as tabs in the auxiliary side pane (`aux_pane`), or full-page from the left sidebar (`global`):
 
 1. **Server Resource**: Expose a single bundled HTML file (`<= 10 MiB`) at a `ui://...` URI with MIME type `text/html;profile=mcp-app`.
 2. **Tool `_meta` Wiring**:
-   - Inline + Side Pane + Sidebar entrypoints:
+   - For an inline view use only `{"ui":{"resourceUri":"ui://my-app/index.html"}}` in `_meta`. Return plain-text content for clients without UI support.
+   - The following side-pane and full-page entrypoints suppress inline rendering.
      ```json
      {
        "ui": { "resourceUri": "ui://my-app/index.html" },
@@ -41,36 +42,38 @@ Beyond text-returning MCP tools, Antigravity implements **MCP Apps**: MCP tools 
        }
      }
      ```
-   - App-only backend tools (invisible to the LLM, callable up to 24 concurrent requests from the UI via `app.callServerTool()`): `{"ui": {"visibility": ["app"]}}`.
-3. **Host Theme & Storage Rules**: Use `@modelcontextprotocol/ext-apps` (`applyDocumentTheme`, `applyHostStyleVariables` in `onhostcontextchanged`). Because each view runs in a fresh isolated iframe origin (`default-src 'none'` CSP; `localStorage`/`IndexedDB` discarded on close), persist state eagerly to the MCP server using `${PLUGIN_DATA}` rather than waiting for teardown!
+   - **Enforce access on the server.** The App supports `{"ui":{"visibility":["app"]}}` to hide helper tools from the model. Google states that the CLI ignores this visibility setting and can expose listed tools to the model. Authorize each operation independently, restrict which tools the server offers, and allow up to **four concurrent tool calls per App view** under the documented limit.
+3. **Host Theme & Storage Rules**: Use `@modelcontextprotocol/ext-apps` (`applyDocumentTheme`, `applyHostStyleVariables` in `onhostcontextchanged`). Because each view runs in a fresh isolated iframe origin (`default-src 'none'` CSP; `localStorage`/`IndexedDB` discarded on close), persist only approved state in an authenticated store before close. Confirm the destination and retention policy first.
 
 ---
 
 ## 3. One-Click UI Navigation Schemes (`sidecar://`, `customization://`, `conversation://`)
 
-Antigravity renders specialized clickable pills in Markdown responses for three native URI schemes:
+Treat these URI schemes as unverified, client-specific examples. Use supported UI navigation if they do not resolve. Never expose session identifiers outside the intended workspace.
 
-| URI Scheme | Exact Format | Critical Rule |
+| URI Scheme | Example | Intended use |
 | :--- | :--- | :--- |
-| **`sidecar://`** | `[Open Viewer](sidecar://<sidecar-id>/<view-path>)` (or `sidecar://<plugin>/<folder>/<view-path>`) | Toggles an **enabled, running** sidecar web panel (`has_web_ui: true`, `SIDECAR_UI_ENTRYPOINT_AUX_PANE`) in the side pane (mandatory whenever updating a Science 3D/Dataset/Citation viewer!). |
-| **`customization://`** | `[Manage Plugin](customization://<install-dir-name>)` | Always key on the **on-disk folder name**, never `plugin.json`'s `name` (`plugin://` is invalid and renders as dead text). |
-| **`conversation://`** | `[Prior Session](conversation://<conversation-id>)` | Deep-links directly to another local or subagent conversation; transcripts live at `<appDataDir>/brain/<id>/.system_generated/logs/transcript.jsonl`. |
+| **`sidecar://`** | `[Open Viewer](sidecar://<sidecar-id>/<view-path>)` | Open a configured sidecar view. |
+| **`customization://`** | `[Manage Plugin](customization://<install-dir-name>)` | Find an installed plugin. |
+| **`conversation://`** | `[Prior Session](conversation://<conversation-id>)` | Reopen an authorized prior conversation. |
 
 ---
 
 ## 4. Custom UI Theme & Wallpaper Plugins (`/theme`)
 
-Package shareable light/dark color palettes, Prism syntax themes, and custom Home/Chat wallpapers under `~/.gemini/config/plugins/<dir>/`:
+For [desktop App v2.42.0 and newer](https://antigravity.google/docs/themes.md), `/theme` can scaffold a plugin. The CLI uses a different terminal theme format. Verify example schema, asset limits and keys against a fresh scaffold before installation. Package shareable light/dark color palettes, Prism syntax themes, and custom Home/Chat wallpapers under `~/.gemini/config/plugins/<dir>/`:
 - `plugin.json`: `{"name": "studio-ink", "category": "themes", "description": "..."}`
 - `themes/<id>.json` (JSONC, `<= 64 KiB`, up to 32 per plugin; avoid reserved built-in labels like `Default`, `Dracula`, `Tokyo Night`, `Catppuccin`, `Solarized Dark`):
-  - **Core `seeds`** (opaque `#rrggbb` only): `background`, `foreground`, `primary`, `primaryForeground`, `codeForeground` (keep body & primary button text `>= 4.5:1` contrast; accents/comments `>= 3:1`).
+  - **Core `seeds`** (opaque `#rrggbb` only): `background`, `foreground`, `primary`, `primaryForeground`, `codeForeground` (use [WCAG AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) text contrast of at least 4.5:1 for normal text including comments, or 3:1 for large text).
   - **Extra `seeds`** (`#rrggbb` or `#rrggbbaa`): `sidebar`, `card`, `homeGlow`, `border`, `cardBorder`, `link`, `success`, `warning`, `error`, plus `*Strong` high-contrast variants.
   - **`wallpapers`** (`home`, `chat`, `chatColumn`): relative paths inside the plugin directory supporting `.svg` (`<= 512 KiB`, inline CSS `@keyframes` + `prefers-reduced-motion` allowed; scripts blocked) or `.webp` / `.png` / `.jpg` (`<= 4 MiB`; `.gif` unsupported). Apply via `[Theme](customization://<dir>)` -> **Apply** (or **Settings > Appearance > Preset**).
 
 ---
 
-## 5. One-Step Migration From Claude Code, Codex, Cursor, or Gemini CLI
+## 5. Migrating settings from other clients
 
-Switching from another coding agent? Invoke the built-in `migrate-agent-settings` workflow (*"Migrate my Claude Code and Cursor setup into an Antigravity plugin"*):
-- Scans `~/.claude.json`, `.mcp.json`, `~/.claude/skills/`, `~/.codex/config.toml`, `~/.cursor/mcp.json`, `.cursor/rules/*.mdc`, and `~/.gemini/settings.json` without touching your original files.
-- Packages everything into **one reversible plugin** (`~/.gemini/config/plugins/migrated-settings/`), automatically adding missing `SKILL.md` frontmatter, converting Cursor `.mdc` globs to Antigravity `trigger` frontmatter, bridging legacy `/sse` MCP servers via `npx -y mcp-remote`, and declaring plugin MCP secret `variables` cleanly.
+Start with a [vendor migration guide](https://antigravity.google/docs/migration/claude-code/). In CLI 1.6.4, `agy help plugin` lists `import` for Gemini or Claude and `validate` for checking plugin files. Verify support for your specific source before assuming a converter exists.
+
+1. Make a private backup. Inspect only selected workspace configuration and redact personal paths, credentials and unrelated accounts.
+2. Translate rules and skills into a separate staging directory. Compare globs and activation settings. Leave new hooks, servers and automations disabled until reviewed.
+3. Validate the staged plugin, review dependencies and permissions, and test with a harmless sample. Confirm the source files remained unchanged. Retain the backup until the migrated configuration passes.

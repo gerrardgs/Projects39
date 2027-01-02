@@ -1,59 +1,47 @@
-# Projects 39: Universal Google Antigravity & All-AI Agent Operating System (IT, Non-IT, Work, Science & Life)
+# Projects 39 — Rules, skills and reference guides for AI assistants
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Format: Agent Skills](https://img.shields.io/badge/Format-Agent%20Skills-blue.svg)](https://agentskills.io/specification)
-[![Platform: Google Antigravity + All Public AI](https://img.shields.io/badge/AI%20Tools-Antigravity%20%2B%2025%2B%20Platforms-4285F4.svg)](docs/ALL-PUBLIC-AI-TOOLS-COMPATIBILITY.md)
-[![Skills: 36](https://img.shields.io/badge/Skills-36%20Verified-success.svg)](.agents/skills/)
+[![Platform: AI compatibility guide](https://img.shields.io/badge/AI%20Tools-Compatibility%20Guide-4285F4.svg)](docs/ALL-PUBLIC-AI-TOOLS-COMPATIBILITY.md)
+[![Skills: 36](https://img.shields.io/badge/Skills-36-success.svg)](.agents/skills/)
 [![Rules: 20](https://img.shields.io/badge/Rules-20%20Core-blueviolet.svg)](.agents/rules/)
 [![Playbooks: 9](https://img.shields.io/badge/Antigravity%20Playbooks-9%20Guides-orange.svg)](ANTIGRAVITY/README.md)
-[![References: 230+](https://img.shields.io/badge/Primary%20References-230%2B-indigo.svg)](docs/UNIVERSAL-REFERENCES.md)
+[![References: 230+](https://img.shields.io/badge/References-230%2B-indigo.svg)](docs/UNIVERSAL-REFERENCES.md)
 
-A universal, Markdown-first **tips, tricks, normative rules, progressive-disclosure skills, and primary-reference operating system** built natively for **Google Antigravity** (App 2.0, IDE, CLI `agy`, Extensions, Python SDK) and seamlessly portable across **every public AI tool on the internet** (ChatGPT, Claude, Gemini, NotebookLM, Grok, DeepSeek `V3`/`R1`, Qwen, Kimi, Doubao, GLM, Mistral Le Chat, Perplexity, Microsoft & GitHub Copilot, Meta AI, Cursor, Windsurf, Cline, Aider, JetBrains Junie, v0/Bolt/Lovable/Replit, OpenRouter/Poe, Ollama, and LM Studio).
+Projects 39 is a collection of Markdown instructions for AI-assisted work. Pick a task, open its skill, and agree on how to verify the result. Reading the guides requires no installation.
 
-Engineered for **both IT and Non-IT domains**—spanning deterministic **Setup, Agent Harnesses, 5-Layer Guardrails & Subagent Orchestration**, the full **`Requirements -> Planning -> Deployment -> Maintenance -> Control`** lifecycle, **Work Dashboard & Mission Control** cockpits, corporate finance & **`Stock / Forex / Crypto` quantitative markets**, `Senior -> Lead/Manager -> CEO` leadership, full-stack software, all-sector AI/ML train/test & data platforms, computer networks, cybersecurity (`OWASP 2025`, `UU PDP PP 33/2026`, `EU AI Act Omnibus 2026`), blockchain/Web3 (`MiCA`, `GENIUS Act`, `EIP-7702`, `Fusaka`), quantum computing & post-quantum cryptography (`NIST FIPS 203–205`, `IR 8547`), hardware/electronics, physical manufacturing (`EVT/DVT/PVT`, `AQL`) & Non-IT `QA/QC`, brand/graphic/**poster** design & print pre-press (`PDF/X`), 11-folder creative/media studios, writing/editorial, **video/photo editing, motion graphics & alpha bumpers/stingers**, `ITU/EBU/ATSC` audio mastering, authorized social media OSINT (`TikTok`, `Instagram`, `Threads`, `X`, `YouTube`, `Facebook`, `Bluesky`, `gittrend.io` open-source vetting), academic/clinical research, consultative sales/support, **`JobHunter` career pipelines, proof-of-work portfolios & full-cycle recruitment prep (`Psychotest`, `LGD/FGD`, `Technical/Non-Technical Tests`, `MECE` Study/Business Cases, `HR -> User -> Manager -> Owner` Interviews, `MT`/`PKWT` Contracts)**, world languages & 2026 exams (`Bahasa Indonesia UKBI/BIPA`, `TOEFL 2026 1–6`, `IELTS`, `Taiwan TOCFL`, `HSK 3.0 1–9`), hard/soft skills, ergonomics/wellbeing, and personal life decisions.
+## Start with one task
 
----
+| What you want to do | Open first | What to check |
+| --- | --- | --- |
+| Use a chat assistant | [Choose a short or full prompt](docs/ALL-PUBLIC-AI-TOOLS-COMPATIBILITY.md#3-copy-paste-prompts) | Confirm what the assistant can actually read. |
+| Work in an editor or terminal | [Project instructions](AGENTS.md) and [security policy](SECURITY.md) | Check active rules, workspace trust and write permissions. |
+| Brief an AI on recurring work | [AI workflow fundamentals](.agents/skills/automation-and-personal-systems/references/ai-workflow-fundamentals.md) | Write a five-part brief and test one revision on the same cases. |
+| Write or refactor code | [Clean code fundamentals](.agents/skills/software-development-lifecycle/references/clean-code-fundamentals.md) | Run both versions against the same shipping policy, then try a boundary error. |
+| Pick a workflow | [107 scenarios](docs/DOMAIN-AND-LIFE-COVERAGE.md) or [36 skills](.agents/SKILLS.md) | Open one skill and its linked references first. |
+| Refresh a saved idea | [Source review guide](.agents/skills/data-research-and-intelligence/references/source-refresh.md) or [research index](.agents/skills/hardskills-accelerated-learning/assets/practice/index.html) | Check what changed, find another source and test one adaptation. |
+| Check a claim | [Evidence rules](.agents/rules/03-verification-and-truth.md) and [source directory](docs/UNIVERSAL-REFERENCES.md) | Verify the passage, date, scope and units. |
+| Try an automation | [Automation and migration lab](.agents/skills/automation-and-personal-systems/references/automation-and-migration-lab.md) or [ten review prompts](docs/PROMPT-LIBRARY.md#13-prompts-for-review-decisions-and-learning) | Run `python3 scripts/automation_lab.py` locally. Expect two draft decisions and three holds. |
+| Practice a skill | [Practice guide](.agents/skills/hardskills-accelerated-learning/references/practice-and-case-study-guide.md), [offline library](.agents/skills/hardskills-accelerated-learning/assets/practice/index.html) or [terminal search](scripts/practice.py) | Choose a resource, save the exercise and try the [case](docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md) before reading its solution. |
+| Extend the collection | [Contributor checks](docs/CONTRIBUTING.md#3-run-the-checks) | Check the links, metadata and numerical examples locally. |
 
-## Architecture at a Glance
+**Find practice material.** In a local copy, open the [practice library](.agents/skills/hardskills-accelerated-learning/assets/practice/index.html) in a browser. It has 397 entries and 62 exercises across all 36 skills. Try `python3 scripts/practice.py "SQL" --source roadmap.sh --group Skill --details` from the project root, or use the [study guide](.agents/skills/hardskills-accelerated-learning/references/practice-and-case-study-guide.md) on GitHub.
 
-```text
-Projects 39: Universal IT + Non-IT Agent Operating System (Late-2026 Baseline)
-==============================================================================
+**Research a current question.** Run `python3 scripts/practice.py "YouTube reach" --brief` or search the browser index for `Pontianak`. The 25 dated notes cover all 62 exercises and include 55 source links. The brief works offline. Use [prompt 1.7](docs/PROMPT-LIBRARY.md#17-refresh-a-saved-reference-and-test-a-new-idea) to check for changes and apply what you find.
 
-  +---------------------------------------------------------------------------+
-  | Tier 1 — Always-On Core (~7,000 tokens / ~35% of 20,000-token budget)     |
-  | AGENTS.md (100 lines) + Rules 01..05 + Multi-Tool Adapters                |
-  | (GEMINI.md, CLAUDE.md, .github/copilot-instructions.md, .gemini/, Aider)  |
-  +---------------------------------------------------------------------------+
-         |                                 |                                |
-         v                                 v                                v
-  +---------------------------+   +-----------------------------+   +-------------------------+
-  | Tier 2A — Normative Rules |   | Tier 2B — Universal Skills  |   | Antigravity Hub         |
-  | (.agents/rules/01..20)    |   | (.agents/skills/ — 36)      |   | (ANTIGRAVITY/ — 9)      |
-  | - 5 Always-On Core Rules  |   | - Harness, Guardrails & Sub |   | - 60s Cheat Sheet       |
-  | - 15 Context-Triggered    |   | - Req->Control & Dashboards |   | - Slash Commands & IDE  |
-  |   Domain Rules across IT, |   | - Biz, Stock/FX/Crypto, CEO |   | - "Forget Coding" Life  |
-  |   Non-IT, Design/Poster,  |   | - Marketing, Sales & Legal  |   | - Multi-Agent & Swarms  |
-  |   Prod/Bumper, OSINT, CEO,|   | - Social OSINT & Science    |   | - Customizations Guide  |
-  |   AI/Web3/Quantum,        |   | - Software, AI/Data, Net/Sec|   | - Models & Quota Economy|
-  |   Languages/Exams,        |   | - Web3, Quantum, Design, HW |   | - Troubleshooting/Safety|
-  |   Req->Plan->Deploy->Ctrl |   | - Studio, Mfg, Edit, Master |   | - Design & Prod. Studio |
-  |   & Stock/FX/Crypto Mkts  |   | - JobHunter, Portfolio, Exam|   | - APIs, MCP Apps, Themes|
-  +---------------------------+   | + 7 Formula/Standard Annexes|   +-------------------------+
-                                  +-----------------------------+
-                                                |
-                                                v
-  +---------------------------------------------------------------------------+
-  | Tier 3 — 18 Reference, Cross-AI, OSINT, Roadmap, Recruitment & Certs Docs |
-  | ALL-PUBLIC-AI-TOOLS-COMPATIBILITY | MASTER-SECTORS-COMPENDIUM (24+12+12)  |
-  | ROADMAP-MASTERY-PRACTICE-CASEBOOK | RECRUITMENT-INTERVIEW-PSYCHOTEST-CASE |
-  | GLOBAL-CERTIFICATIONS-PLAYBOOK    | WORLD-STATE-2026-BASELINE             |
-  | UNIVERSAL-REFERENCES (230+ links) | DOMAIN-COVERAGE (107) | PROMPTS (77)  |
-  | UNIVERSAL-TOOLKIT | CONCEPTS-MAP | LEARNING-PATHS (22) | RESEARCH-AUDIT   |
-  +---------------------------------------------------------------------------+
-```
+### Try a small example
 
----
+Paste this into an assistant with the [business skill](.agents/skills/business-strategy-and-operations/SKILL.md) available.
+
+> A subscription brings in $100 per customer per month. Gross margin is 60% and it costs $300 to acquire a customer. Estimate simple payback in months. Show the units, one assumption and what changes if the margin falls to zero.
+
+The result should be **five months**. Monthly gross profit is $60 per customer, so $300 ÷ $60 per month gives 5 months, assuming constant margin and retention through payback. With zero gross profit there is no finite payback from that revenue. These inputs are illustrative.
+
+### How the project fits together
+
+The [core](AGENTS.md) points to five standing rules and fifteen task-specific rules. The [skills](.agents/SKILLS.md) explain the procedures. The [manuals](docs/README.md) supply examples and background. Use [88 prompt templates](docs/PROMPT-LIBRARY.md) to adapt the procedures to operations, engineering, design, media, research, hiring and learning.
+
+**Review status · 2 January 2027.** The [audit notes](docs/RESEARCH-AND-AUDIT-SYNTHESIS.md) distinguish structural checks from selected source checks. Verify current pricing, legal obligations and account permissions before acting. A Markdown instruction cannot enforce access controls.
 
 ## 1. Google Antigravity Playbooks (`ANTIGRAVITY/` — 9 Guides)
 
@@ -62,12 +50,12 @@ Projects 39: Universal IT + Non-IT Agent Operating System (Late-2026 Baseline)
 | **[ANTIGRAVITY/README.md](ANTIGRAVITY/README.md)** | 60-second cheat sheet, top 10 habits, surfaces comparison (App 2.0, IDE, Extensions, CLI `agy`, Android/iOS Companion & Remote Control, Python SDK) |
 | **[01-SLASH-COMMANDS-AND-SHORTCUTS.md](ANTIGRAVITY/01-SLASH-COMMANDS-AND-SHORTCUTS.md)** | `/grill-me`, `/plan`, `/goal`, `/boost`, `/swarm`, `/teamwork`, `/browser`, `/schedule`, `/automation`, `/learn`, `/compact`, `/btw`, `@` mentions, IDE `Tab` & `Cmd+I` |
 | **[02-FORGET-CODING-EVERYDAY-PLAYBOOKS.md](ANTIGRAVITY/02-FORGET-CODING-EVERYDAY-PLAYBOOKS.md)** | 7 non-coding workflows: Figma-free mockups/Generative UI, `/grill-me` interrogation, `/browser` competitive teardowns, Second Brain OS, MCP data ops, `/automation` Mission Control |
-| **[03-MULTI-AGENT-AND-ORCHESTRATION.md](ANTIGRAVITY/03-MULTI-AGENT-AND-ORCHESTRATION.md)** | Single agent vs Subagents vs `/boost` vs `/swarm` vs `/teamwork` vs Python `run_workflow` (`with_budget`) + Git worktrees |
+| **[03-MULTI-AGENT-AND-ORCHESTRATION.md](ANTIGRAVITY/03-MULTI-AGENT-AND-ORCHESTRATION.md)** | Single agent vs Subagents vs `/boost` vs `/swarm` vs `/teamwork` vs dynamic workflows, runtime limits and Git worktrees |
 | **[04-CUSTOMIZATIONS-COOKBOOK.md](ANTIGRAVITY/04-CUSTOMIZATIONS-COOKBOOK.md)** | Rules, Skills, `skills.json`, Plugins, Lifecycle Hooks (`hooks.json`), MCP (`mcp_config.json`), and Generative UI (`<agent-embed>`) |
-| **[05-MODELS-QUOTA-AND-TOKEN-ECONOMY.md](ANTIGRAVITY/05-MODELS-QUOTA-AND-TOKEN-ECONOMY.md)** | `Gemini Neon`, `Carbon`, `Helium`, `Hydrogen`, `Argon`, `Orchestrator`; Personal vs Workspace Team (1x/5x unpooled) vs Enterprise (pooled) vs PAYG & BYOK; 12 quota multipliers |
-| **[06-TROUBLESHOOTING-AND-SAFETY-TRICKS.md](ANTIGRAVITY/06-TROUBLESHOOTING-AND-SAFETY-TRICKS.md)** | Prefix-matchable sandbox commands, fixing silent YAML rule drops, `DISABLED` automations, Knowledge Work layout MCP toggle, slopsquatting & quota-loop defenses |
+| **[05-MODELS-QUOTA-AND-TOKEN-ECONOMY.md](ANTIGRAVITY/05-MODELS-QUOTA-AND-TOKEN-ECONOMY.md)** | Select a model and check the account’s limits, billing terms and usage. |
+| **[06-TROUBLESHOOTING-AND-SAFETY-TRICKS.md](ANTIGRAVITY/06-TROUBLESHOOTING-AND-SAFETY-TRICKS.md)** | Prefix-matchable sandbox commands, fixing silent YAML rule drops, paused automations, Knowledge Work layout MCP toggle, slopsquatting & quota-loop defenses |
 | **[07-DESIGN-AND-PRODUCTION-STUDIO.md](ANTIGRAVITY/07-DESIGN-AND-PRODUCTION-STUDIO.md)** | Figma/Canva/CAD MCP, `PDF/X` pre-press, Projects 29 11-folder deterministic studios (`frame = f(t)`), headless CLI engines (`ffmpeg`, `blender -b`), `EVT/DVT/PVT` & live events |
-| **[08-ADVANCED-APIS-THEMES-AND-MIGRATION.md](ANTIGRAVITY/08-ADVANCED-APIS-THEMES-AND-MIGRATION.md)** | `ConversationService` Connect HTTP+JSON API, SEP-1865 `ui://` MCP Apps, `sidecar://` & `conversation://` pills, `/theme` JSONC wallpapers, Claude/Codex/Cursor/Gemini CLI migration |
+| **[08-ADVANCED-APIS-THEMES-AND-MIGRATION.md](ANTIGRAVITY/08-ADVANCED-APIS-THEMES-AND-MIGRATION.md)** | Compare supported MCP Apps, migration options and unverified implementation details. |
 
 ---
 
@@ -94,13 +82,15 @@ Projects 39: Universal IT + Non-IT Agent Operating System (Late-2026 Baseline)
 | [17-frontier-computing-web3-and-quantum.md](.agents/rules/17-frontier-computing-web3-and-quantum.md) | `model_decision` | Networks, leakage-free AI train/test, `OWASP 2025`/`UU PDP`/`EU AI Act`, Web3 (`MiCA`/`GENIUS`/`EIP-7702`), `NIST PQC` |
 | [18-multilingual-languages-and-proficiency-exams.md](.agents/rules/18-multilingual-languages-and-proficiency-exams.md) | `model_decision` | Script/lexicon isolation (`zh-TW` vs `zh-CN`, `id-ID` EYD V) & 2026 exam standards (`TOEFL 1–6`, `IELTS`, `TOCFL`, `HSK 3.0`, `UKBI`) |
 | [19-requirements-planning-deployment-maintenance-control.md](.agents/rules/19-requirements-planning-deployment-maintenance-control.md) | `model_decision` | Testable `RTM` requirements, `WBS`/`p80` planning, progressive/rollback deployment, `ISO 14764` maintenance, control loops |
-| [20-finance-markets-stock-forex-and-crypto.md](.agents/rules/20-finance-markets-stock-forex-and-crypto.md) | `model_decision` | Corporate `DCF`/`WACC`, Stock/Forex/Crypto microstructure, leakage-free quant backtesting, ruin-proof risk & non-advisory gates |
+| [20-finance-markets-stock-forex-and-crypto.md](.agents/rules/20-finance-markets-stock-forex-and-crypto.md) | `model_decision` | Corporate `DCF`/`WACC`, Stock/Forex/Crypto microstructure, backtest leakage checks, risk scenarios & non-advisory gates |
 
 ---
 
-## 3. Universal Skills Vault (`.agents/skills/` — 36 Verified Skills + 7 Formula Annexes)
+## 3. Universal Skills Vault (`.agents/skills/` — 36 Skills + 13 Annexes)
 
-Full routing table lives in [`.agents/SKILLS.md`](.agents/SKILLS.md):
+Choose a procedure by domain in the [skills index](.agents/SKILLS.md).
+
+For tools found on social media, use the [review guide](.agents/skills/agent-harness-setup-guardrails-and-subagents/references/social-skill-intake.md). The [78-card register](.agents/skills/agent-harness-setup-guardrails-and-subagents/assets/social-skill-leads.csv) maps each suggestion to a local skill and a practical check. All external candidates remain unverified.
 
 - **Antigravity, Harness/Guardrails, Lifecycle & Work Dashboards (7)**: [antigravity-power-workflows](.agents/skills/antigravity-power-workflows/SKILL.md), [agent-harness-setup-guardrails-and-subagents](.agents/skills/agent-harness-setup-guardrails-and-subagents/SKILL.md), [idea-interrogation-and-planning](.agents/skills/idea-interrogation-and-planning/SKILL.md), [requirements-planning-deployment-maintenance-control](.agents/skills/requirements-planning-deployment-maintenance-control/SKILL.md), [work-dashboard-and-mission-control](.agents/skills/work-dashboard-and-mission-control/SKILL.md), [automation-and-personal-systems](.agents/skills/automation-and-personal-systems/SKILL.md), [universal-quality-audit-and-mastering](.agents/skills/universal-quality-audit-and-mastering/SKILL.md).
 - **Business, Markets (`Stock/FX/Crypto`), Executive (`Senior -> CEO`), Sales, Legal, Marketing, OSINT & Science (9)**: [business-strategy-and-operations](.agents/skills/business-strategy-and-operations/SKILL.md) (+ [formulas annex](.agents/skills/business-strategy-and-operations/references/financial-and-unit-economics-formulas.md)), [finance-stock-forex-and-crypto-markets](.agents/skills/finance-stock-forex-and-crypto-markets/SKILL.md) (+ [markets/risk math annex](.agents/skills/finance-stock-forex-and-crypto-markets/references/market-microstructure-risk-and-valuation-math.md)), [executive-ceo-and-organizational-leadership](.agents/skills/executive-ceo-and-organizational-leadership/SKILL.md), [marketing-growth-and-copywriting](.agents/skills/marketing-growth-and-copywriting/SKILL.md), [sales-customer-success-and-support](.agents/skills/sales-customer-success-and-support/SKILL.md), [legal-compliance-risk-and-governance](.agents/skills/legal-compliance-risk-and-governance/SKILL.md), [social-media-osint-and-creator-intelligence](.agents/skills/social-media-osint-and-creator-intelligence/SKILL.md), [data-research-and-intelligence](.agents/skills/data-research-and-intelligence/SKILL.md), [science-academic-and-clinical-research](.agents/skills/science-academic-and-clinical-research/SKILL.md).
@@ -112,18 +102,18 @@ Full routing table lives in [`.agents/SKILLS.md`](.agents/SKILLS.md):
 
 ## 4. Reference, Cross-AI, OSINT, Roadmap Casebook, Recruitment, Certifications & Sector Manuals (`docs/` — 18 Volumes)
 
-Indexed with role-based reading paths in **[`docs/README.md`](docs/README.md)**:
+The [documentation index](docs/README.md) includes reading paths by role.
 
-- **[ALL-PUBLIC-AI-TOOLS-COMPATIBILITY.md](docs/ALL-PUBLIC-AI-TOOLS-COMPATIBILITY.md)** — Exact setup, limits, `DeepSeek-R1` reasoning rule, and `2,969`-char Compact Core Prompt for **ChatGPT, Claude, Gemini, NotebookLM, Grok, DeepSeek, Qwen, Kimi, Mistral, Perplexity, Copilot, Meta AI, Cursor, Windsurf, Cline, Aider, v0/Bolt/Lovable, Ollama & LM Studio**.
-- **[ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md](docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md)** — Complete **`roadmap.sh`** + Non-IT 80/20 synthesis across **all 36 skills**, `best-practices` & `guides` checklists, **64 graded practice project specs + `#1` hidden edge cases**, **40 real-world practitioner failure cases & step-by-step solutions** (`Hacker News`, `r/ExperiencedDevs`, `r/selfhosted`, `r/LocalLLaMA`, and Non-IT ops), and 10 closed-book bar-raiser questions.
-- **[RECRUITMENT-INTERVIEW-PSYCHOTEST-AND-CASE-PLAYBOOK.md](docs/RECRUITMENT-INTERVIEW-PSYCHOTEST-AND-CASE-PLAYBOOK.md)** — End-to-end **IT & Non-IT Recruitment Mastery**: 10-point Verified Fact-Sheet audit, 3-tier `Master -> Role -> Vacancy` ATS CV & priority-scoring engine, **Psychotests** (`Numerical/Verbal/Matrix/Spatial`, `Kraepelin/Pauli`, `SJT/AKHLAK`), **Technical & Non-Technical Practical Tests** (`UMPIRE` coding/SQL, 8-step System/ML Design, Excel/copy/design/ops, `MT` `LGD/FGD`), **5 worked `MECE` Business & Real-World Study Case blueprints**, **64-question bank across all 4 altitudes (`HR -> User/Peer -> Manager -> Owner/CEO` + Scholarship panels)**, and **10-point `MT`/`PKWT` contract red-flag matrix**.
-- **[GLOBAL-CERTIFICATIONS-AND-CREDENTIALS-PLAYBOOK.md](docs/GLOBAL-CERTIFICATIONS-AND-CREDENTIALS-PLAYBOOK.md)** — Global **Certificates, Proctored Role Certifications & Statutory Licenses (`Online & Offline`, `IT & Non-IT`, Late-2026 Verified Baseline)**: 4-tier CV signal hierarchy (`Tier S/A/B` vs `Tier C` traps), online proctoring vs offline test-center rules, Dual-Track CV Multiplier Stack, 12-sector global catalog (`AWS MLA-C02/SAA-C03`, `GCP Pro ML`, `Microsoft AI-103/AI-300`, `Databricks`, `NVIDIA NCA-GENL`, `CNCF CKA/CKAD`, `ISC2/OSCP`, `IAPP AIGP/ISO 42001`, `PMP/PSM`, `CFA/FRM`, `ASQ Six Sigma`, `CITI GCP`, `DaVinci/Dante`, `BNSP`, 2026 language exams), and `\$0` to `-50%` voucher pathways.
+- **[Compatibility guide](docs/ALL-PUBLIC-AI-TOOLS-COMPATIBILITY.md)** compares supported and manual transfer methods and includes short and full prompts.
+- **[Practice and casebook](docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md)** contains 64 practice projects and 40 illustrative cases mapped to the skills.
+- **[Recruitment and interview practice](docs/RECRUITMENT-INTERVIEW-PSYCHOTEST-AND-CASE-PLAYBOOK.md)** covers application evidence, practice cases, 64 interview questions and contract review.
+- **[Credentials and certifications](docs/GLOBAL-CERTIFICATIONS-AND-CREDENTIALS-PLAYBOOK.md)** covers role fit, eligibility, costs, verification and exam preparation. Confirm dates and prices with the issuer.
 - **[MASTER-SECTORS-COMPENDIUM.md](docs/MASTER-SECTORS-COMPENDIUM.md)** — Unified governance across **24 Core Functional/Lifecycle/Markets/Frontier Sectors** + **12 Major Non-IT Physical & Service Industries** + **12 All-AI Sub-Sectors Train/Eval Matrix**.
-- **[WORLD-STATE-2026-BASELINE.md](docs/WORLD-STATE-2026-BASELINE.md)** — Audited late-2026 baseline (`EU AI Act Omnibus 2026/1744`, `Indonesia UU PDP & PP 33/2026`, `OWASP 2025`, `NIST IR 8547`, `MiCA`, `GENIUS Act`, `TOEFL 1–6`, `HSK 3.0 1–9`, `MCP 2026-07-28`).
+- **[Dated reference points](docs/WORLD-STATE-2026-BASELINE.md)** covers regulatory dates, standards, language tests and platform limits.
 - **[SOCIAL-MEDIA-OSINT-AND-WEB-INTELLIGENCE.md](docs/SOCIAL-MEDIA-OSINT-AND-WEB-INTELLIGENCE.md)** — Authorized APIs/firehoses, `RFC 9309` crawler safety, `SIFT`/`InVID`/`C2PA` OSINT verification, `gittrend.io` open-source repo vetting, indie `n8n` + `FFmpeg`/`Whisper` patterns, and 2026 creator specs across TikTok, Instagram, Threads, X, YouTube, Facebook, LinkedIn, Bluesky, and Reddit.
-- **[UNIVERSAL-REFERENCES.md](docs/UNIVERSAL-REFERENCES.md)** & **[UNIVERSAL-TOOLKIT.md](docs/UNIVERSAL-TOOLKIT.md)** — 230+ primary standards/papers/communities across 16 sections (`355+` unique `https://` links repo-wide, live-tested 2026-12-29) + license-audited Self-Hosted SaaS Replacement Matrix, `MCP 2026-07-28` (`OAuth 2.1`) baseline, headless CLIs & live Antigravity Marketplace catalog IDs.
-- **[DOMAIN-AND-LIFE-COVERAGE.md](docs/DOMAIN-AND-LIFE-COVERAGE.md)** & **[PROMPT-LIBRARY.md](docs/PROMPT-LIBRARY.md)** — 107-scenario router + 77 copy-paste prompts.
-- **[UNIVERSAL-CONCEPTS-MAP.md](docs/UNIVERSAL-CONCEPTS-MAP.md)** & **[LEARNING-PATHS.md](docs/LEARNING-PATHS.md)** — 120+ cross-disciplinary mental models + 22 proof-of-work curricula, full **`roadmap.sh`** role/skill/best-practices crosswalk, and 3-tier (`Beginner -> Intermediate -> Advanced`) capstone project ladder.
+- **[Reference library](docs/UNIVERSAL-REFERENCES.md)** and **[toolkit](docs/UNIVERSAL-TOOLKIT.md)** cover standards, papers, community resources and software candidates. Verify licensing and client support for the exact version.
+- **[DOMAIN-AND-LIFE-COVERAGE.md](docs/DOMAIN-AND-LIFE-COVERAGE.md)** & **[PROMPT-LIBRARY.md](docs/PROMPT-LIBRARY.md)** — 107-scenario router + 88 copy-paste prompts.
+- **[UNIVERSAL-CONCEPTS-MAP.md](docs/UNIVERSAL-CONCEPTS-MAP.md)** & **[LEARNING-PATHS.md](docs/LEARNING-PATHS.md)** — 120+ cross-disciplinary mental models + 22 proof-of-work curricula, a selected **`roadmap.sh`** crosswalk, and 3-tier (`Beginner -> Intermediate -> Advanced`) capstone project ladder.
 - **[ARCHITECTURE.md](docs/ARCHITECTURE.md)**, **[RESEARCH-AND-AUDIT-SYNTHESIS.md](docs/RESEARCH-AND-AUDIT-SYNTHESIS.md)**, **[ANTI-HALLUCINATION-AND-ANTI-SLOP.md](docs/ANTI-HALLUCINATION-AND-ANTI-SLOP.md)**, **[SKILL-VAULT-ECOSYSTEM.md](docs/SKILL-VAULT-ECOSYSTEM.md)**, **[CONTRIBUTING.md](docs/CONTRIBUTING.md)**, **[SECURITY.md](SECURITY.md)**, and **[CHANGELOG.md](CHANGELOG.md)**.
 
 ---

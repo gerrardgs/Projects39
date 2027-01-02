@@ -41,7 +41,7 @@ Run live operations with five deterministic control mechanisms:
 2. **Statistical Process Control (`SPC`)**: Separate common-cause noise from special-cause drift before tampering with stable processes.
 3. **Change Control Gate**: Every mid-project scope, spec, BOM, or budget change logs `Delta Cost | Delta Schedule | Risk | Approver` before work shifts.
 4. **Internal Controls (`COSO` Separation of Duties)**: Separate authoring/requesting from approving and auditing on money, production deploys, permissions, and inventory write-offs.
-5. **Runtime Kill Switches & Budgets**: Enforce hard circuit breakers, rate/spend caps (`with_budget`, cloud billing alerts, ad-spend daily caps), and emergency stop procedures.
+5. **Runtime Kill Switches & Budgets**: Test rate and spend controls and emergency stop procedures. Treat billing alerts as notifications. Verify whether the service actually stops usage.
 
 - **Practitioner Traps & Fixes (`Cases 09, 18 & 40`)**: `ALTER TABLE` locking `80M` rows on deploy -> set `lock_timeout = '2s'` + Expand-Migrate-Contract; solo speed KPIs triggering churn -> pair counterweight guardrails; verbal field scope creep -> require signed written Change Orders before execution (practice `#20`, `#43`, `#61` in [`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md)).
 

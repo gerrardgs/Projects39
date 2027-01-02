@@ -16,23 +16,25 @@ Diagnose connectivity, latency, and packet drops bottom-up with concrete probes�
 
 ## 2. Cybersecurity Hardening & Incident Readiness (OWASP Top 10:2025)
 
+- **Triage existing findings.** Record the report, affected revision, evidence, disposition and owner. Check what the change means for permissions and defaults. Require evidence for a false-positive decision and a regression check for a fix. Treat a suggested security tool as a [separate review](../agent-harness-setup-guardrails-and-subagents/references/social-skill-intake.md).
+
 - **Preventive Controls**:
   - `A01:2025 Broken Access Control (incl. SSRF)`: Default-deny server-side object/tenant checks on every route + outbound URL/IP allowlisting blocking cloud metadata (`169.254.169.254`) and RFC1918 internal ranges.
   - `A02:2025 Security Misconfiguration` & `A04 Cryptographic Failures`: Private buckets, strict security headers (`CSP`, `HSTS`, `X-Content-Type-Options`), modern AEAD (`AES-256-GCM` / `ChaCha20-Poly1305`), Passkeys/WebAuthn or Argon2id password hashing, and PQC transition inventory (`NIST IR 8547`).
   - `A03:2025 Software Supply Chain Failures`: Lockfile integrity hashes, commit-SHA-pinned CI actions, SBOM generation, `gitleaks` secret scanning, and registry verification before installing packages.
-- **Incident Response (`NIST SP 800-61`)**: `Prepare -> Detect & Triage -> Contain & Preserve Forensics -> Eradicate & Rotate Credentials -> Recover -> Statutory Notification` (respecting **72-hour GDPR** and **`3 x 24-hour` Indonesia `UU PDP / PP 33/2026`** legal clocks!) `-> Blameless Postmortem`.
+- **Incident response.** Run notification assessment alongside containment, evidence preservation, recovery and review. Log detection and awareness separately. Use the [legal checklist](../legal-compliance-risk-and-governance/SKILL.md) for jurisdiction, risk, recipients and deadlines.
 
 ## 3. Universal QA vs QC (Software IT & Industrial/Service Non-IT)
 
 | Dimension | Quality Assurance (`QA` — Process Focus) | Quality Control (`QC` — Deliverable Focus) |
 | :--- | :--- | :--- |
-| **Core Mission** | Design the workflow so defects *cannot* easily occur | Inspect/test the finished output so defects *never* reach the customer |
+| **Core Mission** | Design the workflow so defects *cannot* easily occur | Inspect/test the finished output to reduce defects reaching the customer |
 | **Software / IT** | Architecture seams, strict types, TDD, CI gates, threat modeling, contract schemas (`Pact`/OpenAPI), chaos game days | Unit/integration/Playwright E2E runs, fuzz/property tests, `axe-core` a11y scans, SAST/DAST, canary synthetic probes |
 | **Manufacturing / Hospitality / Healthcare / Ops (Non-IT)** | `ISO 9001` SOPs, poka-yoke fixtures, supplier qualification, staff training certification, `FMEA` (Failure Mode & Effects Analysis) | Incoming material checks, Statistical Process Control (`SPC` control charts), Golden Sample comparison, `ISO 2859-1` **AQL** lot sampling, mystery-shopper / pre-shipment audits |
 
-- **Closed-Loop `CAPA` (Corrective and Preventive Action)**: Every escaped QC defect must trigger a 5-Whys root-cause trace updating the upstream QA process so the same defect class cannot recur.
+- **Closed-Loop `CAPA` (Corrective and Preventive Action)**: Every escaped QC defect must trigger a 5-Whys root-cause trace updating the upstream QA process and check whether corrective action reduces recurrence.
 
-- **Practitioner Traps & Fixes (`Cases 04, 08, 10 & 12`)**: Docker `0.0.0.0` port bindings bypass `ufw` iptables, sequential IDs leak cross-tenant records (`BOLA`), and multi-hop retries trigger `27x` self-DDoS—bind private DB ports, enforce mandatory `tenant_id` predicates, cap jittered retry budgets, and drill `#33–#48` in [`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
+- **Cases 04, 08, 10 and 12.** Test actual network exposure and tenant authorization. A predictable ID alone does not demonstrate a leak. Three nested layers making three total attempts each can cause 27 downstream calls. Three retries plus the first attempt at each layer allow 64. Bound attempts and elapsed time. See the [casebook](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
 
 ## 4. Verification Checklist
 

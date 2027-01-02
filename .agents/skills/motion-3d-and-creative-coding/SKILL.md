@@ -31,7 +31,7 @@ When generating programmatic motion graphics (Canvas, SVG, WebGL/Three.js, Pytho
 
 ## 5. Safety & Technical Render QC
 
-- **Photosensitive Epilepsy Gate (WCAG 2.3.1 / ITU-R BT.1702)**: Never exceed **3 flashes per second** or high-area saturated-red transitions; run frame-by-frame luminance-delta checks on high-energy cuts and bumpers.
+- **Flashing content.** Avoid flashing and rapid saturated-red transitions. As a conservative production rule, allow at most three flashes in any sliding one-second window. [WCAG 2.2 SC 2.3.1](https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold) also permits flashes below its general and red flash thresholds. Review the final render with an appropriate analysis tool and apply the distributor’s requirements.
 - **Render Artifact Audit**: Check contact-sheet thumbnails (`preview_contact_sheet.png`) across key frames for text clipping, safe-zone collisions, alpha-channel haloing on stingers, banding (add subtle dither/grain on smooth 8-bit gradients), motion-blur readability, and exact frame count (`duration * fps`).
 
 - **Practitioner Trap & Fix (`Case 16`)**: Long (`8s`) intro logos lose viewers early, Premultiplied-Alpha stingers render dark fringes, and loud bumpers startle listeners—place `1.5–3.0s` bumpers *after* a cold-open hook, export Straight Alpha (`ProRes 4444`), and drill `#58`/`#59` in [`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
@@ -40,5 +40,5 @@ When generating programmatic motion graphics (Canvas, SVG, WebGL/Three.js, Pytho
 
 - [ ] Every animated state is deterministic (`frame = f(t, seed)`) or respects `prefers-reduced-motion` on UI
 - [ ] Bumpers/stingers obey cold-open retention timing (`1.5–3.5s`), straight-alpha export, cut-frame accuracy, and program-matched LUFS
-- [ ] Flash safety (`<= 3` flashes/sec), title safe zones, and `>= 4.5:1` text contrast over motion verified
+- [ ] Checked flashing across cuts and loops, title safe zones and the project’s `4.5:1` text contrast target over moving backgrounds
 - [ ] Contact sheet, exact frame count, color space tags, and audio sync verified before final sign-off

@@ -7,6 +7,8 @@ description: "Transforms raw, underspecified ideas across business, software, ha
 
 Prevent wasted weeks on flawed premises by stress-testing assumptions first and locking down measurable acceptance criteria before execution.
 
+Pick a [review prompt](../../../docs/PROMPT-LIBRARY.md#13-prompts-for-review-decisions-and-learning) for the main uncertainty. Challenge assumptions, work backward, try a pre-mortem or test the weights behind a decision. Skip questions already answered in the brief.
+
 ## 1. The 5-Question Interrogation Tree (`/grill-me` Method)
 
 Walk through unresolved branches of the decision tree **one high-leverage question at a time** (offering a `(Recommended)` default plus concrete trade-offs):

@@ -22,7 +22,7 @@ Never jump directly from a working desk prototype to a 5,000-unit factory purcha
 
 - **DFM / DFA Simplification**: Minimize unique screw/fastener types, make connectors keyed/poka-yoke (impossible to plug backward), design self-locating snap/boss features, and keep manual solder/glue steps minimal.
 - **Landed Unit Cost Model**: `EXW Factory Cost (BOM + Assembly + Yield Scrap + Test + Packaging) + Freight/Insurance + Customs Duty/Tariffs + 3PL Fulfillment + Warranty Return Reserve`. Verify gross margin survives landed cost, not bare component cost!
-- **Quality Control (`Golden Sample` + `AQL`)**: Define objective pass/fail criteria categorizing **Critical Defects (`0` allowed—safety/non-functional)**, **Major Defects**, and **Minor Cosmetic Defects** under ISO 2859-1 (third edition, 2026) or ANSI/ASQ Z1.4 AQL sampling before goods leave the factory floor.
+- **Lot inspection.** Define critical, major and minor defects and the disposition of any safety issue. Document lot size, inspection level, applicable [sampling plan](https://www.iso.org/standard/2859-1), sample size, AQL and acceptance and rejection counts. An acceptance count of zero rejects a sample containing a defect in that class. Sampling still leaves a risk of missed defects. Use required engineering safeguards and safety verification separately.
 
 ## 3. Live Event, Stage, Retail & Broadcast Production Runbook
 

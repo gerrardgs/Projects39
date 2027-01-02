@@ -15,20 +15,20 @@ Applies PhD-grade experimental rigor, reproducible data provenance, and zero-hal
 
 ## 2. Literature Retrieval & Zero-Hallucination Citation Audit
 
-- **Never generate bibliography entries from memory.** Query primary scholarly indices directly (via installed Antigravity **Scientific Literature** / **Chemistry** skills `literature-search-openalex`, `literature-search-arxiv`, `literature-search-biorxiv`, `literature-search-europepmc`, `pubmed-database`, `clinical-trials-database`, `openfda-database`, or web search on `crossref.org` / `doi.org`).
+- **Never generate bibliography entries from memory.** Query primary scholarly indices directly (via available Antigravity **Scientific Literature** / **Chemistry** skills `literature-search-openalex`, `literature-search-arxiv`, `literature-search-biorxiv`, `literature-search-europepmc`, `pubmed-database`, `clinical-trials-database`, `openfda-database`, or web search on `crossref.org` / `doi.org`).
 - **Claim-to-Source Verification**: Confirm not only that a paper *exists*, but that its methods/results actually support the specific quantitative claim cited (run `citation-checker` / `Deep Review` when available). Flag preprints (`arXiv`, `bioRxiv`, `medRxiv`) distinctly from peer-reviewed journal articles.
 
 ## 3. Domain Science Plugins & Interactive Sidecar Priority
 
 When operating in Google Antigravity on domain science workloads:
-- Route specialized tasks to verified domain skills: **Structural Biology** (`alphafold-database-fetch-and-analyze`, `pdb-database`, `biomolecular-structure-viewer` Mol* 3D sidecar—always surface its `sidecar://` pill link!), **Genomics** (`alphagenome-model`, `clinvar-database`, `gnomad-database`, `ensembl-database`), **Chemistry** (`rdkit-general`, `chembl-database`, `pubchem-database`, `cheminformatics-ml/physics/reactions`), and **Dataset Curation** (`dataset-curator` + `curated-dataset-viewer`).
+- Verify availability and access before using any of these example skills: **Structural Biology** (`alphafold-database-fetch-and-analyze`, `pdb-database`, `biomolecular-structure-viewer` Mol* 3D sidecar—always surface its `sidecar://` pill link!), **Genomics** (`alphagenome-model`, `clinvar-database`, `gnomad-database`, `ensembl-database`), **Chemistry** (`rdkit-general`, `chembl-database`, `pubchem-database`, `cheminformatics-ml/physics/reactions`), and **Dataset Curation** (`dataset-curator` + `curated-dataset-viewer`).
 
 ## 4. Reproducible Computational Notebooks & Peer-Review Prep
 
 - Pin exact package versions, random seeds, dataset checksums/DOIs (`Zenodo` / `Figshare`), and unit conversions (`SI` units).
 - Run an **Adversarial Reviewer #2 Pass** before submission: challenge internal validity, alternative explanations, limitations section honesty, figure axis clarity, and ethical/IRB/consent disclosures.
 
-- **Practitioner Trap & Fix (`Case 31`)**: Testing 20 subgroup outcomes post-hoc inflates false positives `> 64%`, and LLM-remembered DOIs risk desk rejection—pre-specify endpoints, apply Benjamini-Hochberg FDR + confidence intervals, resolve 100% of DOIs live, and practice `#62` in [`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
+- **Practitioner Trap & Fix (`Case 31`)**: For 20 independent tests at α = 0.05 with all null hypotheses true, the chance of at least one false positive is 1 − 0.95²⁰ ≈ 64.15%. Dependence changes this probability. LLM-remembered DOIs risk desk rejection—pre-specify endpoints, apply Benjamini-Hochberg FDR + confidence intervals, resolve 100% of DOIs live, and practice `#62` in [`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
 
 ## 5. Verification Checklist
 

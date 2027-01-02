@@ -1,14 +1,14 @@
 # 02. "Forget Coding": Everyday Work, Business, Creative & Life Playbooks
 
-Inspired by non-coding power workflows pioneered across the Antigravity community (including XDA Developers' *"Forget coding: unique ways to use Google Antigravity to get the best out of it"*) and expanded across business, marketing, editorial, media mastering, hardware, and personal life systems.
+The original credits XDA Developers’ *Forget coding* article as inspiration. Access to that article was unverified during this review. Treat the examples as project suggestions.
 
-You do not need to write software to get 10x leverage from Google Antigravity. Any folder on your computer containing notes, spreadsheets, PDFs, scripts, media files, or Markdown SOPs becomes an intelligent workspace the moment you open it in the **Antigravity App**.
+Use a dedicated workspace with the files required for the task. Verify access, file support and confidentiality restrictions before importing material.
 
 ---
 
 ## Playbook 1: Client-Ready Interactive Mockups & Dashboards (Without Opening Figma)
 
-**When to use**: Pitching a client, aligning a team on a product concept, building an executive ROI calculator, creating an educational explainer, or previewing a landing page in 10 minutes instead of 2 days.
+**When to use**: Pitching a client, aligning a team on a product concept, building an executive ROI calculator, creating an educational explainer, or previewing a landing page.
 
 ### How to run it
 1. **Feed a plain-language brief** (audience, core offer, brand colors/tone, 3–5 key user actions, and real sample copy—no *lorem ipsum*).
@@ -18,7 +18,7 @@ You do not need to write software to get 10x leverage from Google Antigravity. A
 3. **Iterate like an art director**: Leave plain-English visual edits (*"Tighten hero vertical rhythm by 25%, raise CTA contrast above 7:1, add an interactive pricing toggle for annual billing"*).
 
 ### Pro Trick
-Ask for **all 5 real-world states** upfront (`default`, `empty`, `loading`, `error`, `mobile narrow`) so stakeholders review how the product actually behaves, not just a static happy-path postcard.
+Ask for **five initial checks** (`default`, `empty`, `loading`, `error`, `mobile narrow`) so stakeholders review how the product actually behaves, not just a static happy-path postcard.
 
 ---
 
@@ -36,7 +36,7 @@ before drafting our final decision memo and execution plan.
 ```
 
 ### Why it beats standard AI chat
-Standard chat prompts encourage LLMs to flatter half-baked ideas and immediately generate 2,000 words of generic validation. `/grill-me` flips the dynamic: the agent cross-examines *you* first, exposes fatal contradictions early, and writes a plan grounded in your real constraints.
+A structured interview can expose missing constraints and offer alternative explanations. Review its conclusions against your own evidence.
 
 ---
 
@@ -55,13 +55,13 @@ Standard chat prompts encourage LLMs to flatter half-baked ideas and immediately
 2. Review the resulting **Artifact**: Every claim stays neatly isolated in a structured, linkable document ready for team review or executive slides.
 
 ### Pro Trick
-Never ask the browser agent to solve CAPTCHAs or bypass paywalls/logins secretly. If an app requires your authenticated session (for example, auditing your own analytics dashboard or CRM), sign in once in the visible browser tab when prompted and let the agent resume in that same tab.
+Check the [active browser profile](https://antigravity.google/docs/browser.md). CLI sessions can share Chrome sign-ins, and the built-in App browser retains its separate cookies across restarts. Restrict sites and accounts. Never ask the browser agent to solve CAPTCHAs or bypass paywalls/logins secretly. If an app requires your authenticated session (for example, auditing your own analytics dashboard or CRM), sign in once in the visible browser tab when prompted and let the agent resume in that same tab.
 
 ---
 
 ## Playbook 4: Build a "Forever" Second Brain & Company Operating System
 
-**When to use**: Stopping AI amnesia across sessions for company SOPs, brand voice guides, editorial stylebooks, client dossiers, study vaults, household manuals, or personal decision journals.
+Use this layout for recurring work such as customer replies, editorial reviews and project handoffs. The [brief and evaluation exercise](../.agents/skills/automation-and-personal-systems/references/ai-workflow-fundamentals.md) shows how to use existing folders, verify access in a new session and trial one change before saving it.
 
 ### How to set up a non-coding Knowledge Workspace
 Create a plain folder (for example, `~/CompanyOS` or `~/LifeOS`) and organize it cleanly:
@@ -75,7 +75,7 @@ MyWorkspace/
 ├── 02_projects/              # One subfolder per active campaign, client, or life project
 └── 03_archive/               # Completed deliverables and dated decision logs
 ```
-Every time you refine a workflow in chat, run **`/learn`** so your workspace compounds in intelligence week after week.
+Use [`/learn`](https://antigravity.google/docs/commands/learn.md) for reusable, non-sensitive lessons. Review scope and contents before saving a persistent rule or skill.
 
 ---
 
@@ -84,8 +84,8 @@ Every time you refine a workflow in chat, run **`/learn`** so your workspace com
 **When to use**: Analyzing sales CSVs/Excel workbooks, querying SQLite/Postgres/BigQuery databases in plain English, auditing PDFs/invoices, or coordinating across Google Drive, Docs, Sheets, Calendar, and Gmail.
 
 ### How to run it
-- **Local files (zero setup)**: Drop or `@`-mention `.xlsx`, `.csv`, `.pdf`, `.docx`, `.json`, or `.mp4`/`.mp3` files directly. Antigravity reads spreadsheets (values, formulas, visual sheets), multi-page documents, audio, and video natively, and can run local Python/SQLite checks in the sandbox to verify exact totals without mental-math errors.
-- **Live services via Plugins & MCP**: Open **Plugins -> Marketplace** in the Antigravity App to connect official integrations (Google Drive, Google Sheets, Google Docs, GitHub, Notion, Linear, Figma, Canva, Supabase, Stripe, BigQuery/Cloud databases) and query live operational reality in plain English using **read-only** database roles for analytics safety.
+- **Local files** — Attach supported formats. Compare worksheet references and formulas with the workbook, and independently calculate critical totals. Use local tools when available. Flag unreadable ranges, unsupported media and missing dependencies.
+- **Live services via plugins and MCP** — Check the current catalog for needed integrations. Inspect ownership, requested permissions, source freshness and the active account. Use read-only credentials for analysis and a limited set of approved files.
 
 ---
 
@@ -94,11 +94,9 @@ Every time you refine a workflow in chat, run **`/learn`** so your workspace com
 **When to use**: Morning briefings, weekly competitor/industry roundups, open PR/issue triage, content calendar audits, dependency/link freshness checks, or recurring personal review prompts.
 
 ### How to run it
-1. Run **`/automation`** (or `/schedule`) and define:
-   - **Cadence & Timezone**: e.g., Weekdays at `8:30 AM` (`CRON_TZ=Asia/Jakarta 30 8 * * 1-5`).
-   - **Self-contained prompt + concrete deliverable**: State exact sources to check and where to write the summary (or `--reuse-conversation` to compare against yesterday's run).
-2. **Do a live test run first** so Antigravity records narrow, verified `agent_permissions` (never wildcards).
-3. **Click `Enable` on the Automation Card**: All newly created scheduled automations start **DISABLED** by design until you explicitly enable them.
+1. Choose [`/schedule`](https://antigravity.google/docs/commands/schedule.md) for reminders within the current conversation. Set a stop point for repeated reminders. Choose [`/automation`](https://antigravity.google/docs/commands/automation.md) for persistent jobs in the App or eligible Web environment.
+2. Specify the cadence, timezone, permitted sources and output destination. For example, a local automation could use `CRON_TZ=Asia/Jakarta 30 8 * * 1-5` for 08:30 on weekdays. Avoid relying on prior chat context, particularly for cloud runs.
+3. Review a guided test with narrow permissions. Look for new `/automation` tasks under **Automations → Paused**. Only turn on an approved task. Check the first run and arrange monitoring for failures. Local tasks require the computer to be awake and connected.
 
 ---
 
@@ -109,4 +107,4 @@ Every time you refine a workflow in chat, run **`/learn`** so your workspace com
 ### How to run it
 1. Give each creative piece its own numbered folder (`001_topic/`, `002_topic/`) separating `brief`, `research_fact_check`, `script_or_draft`, `storyboard_or_tokens`, `master_exports`, `qc_audit`, and `distribution_copy`.
 2. Keep a **`registry.json` or `VARIATION-LEDGER.md`** tracking prior hooks, color palettes, font pairings, pacing structures, and musical keys/BPM so the agent verifies every new installment breaks pattern from your last 2 releases.
-3. Run objective CLI mastering checks (`ffprobe` stream inspection, `ffmpeg -af ebur128` integrated LUFS & true-peak dBTP check, caption timing check, and WCAG contrast math) before publishing a single frame or audio bounce.
+3. Run objective CLI mastering checks (`ffprobe` stream inspection, `ffmpeg -nostats -i master.mp4 -map 0:a:0 -af ebur128=peak=true -f null -` for integrated LUFS and true peak on the first audio stream, caption timing check, and WCAG contrast math) before publishing a single frame or audio bounce.

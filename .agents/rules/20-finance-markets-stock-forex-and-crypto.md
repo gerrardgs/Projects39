@@ -13,7 +13,7 @@ description: "Activate for corporate finance, capital markets, stock/equities an
 ## 2. Primary-data truth & corporate finance invariants
 
 - Anchor equity and macro figures to dated primary filings and central-bank/exchange series (`SEC EDGAR 10-K/10-Q`, audited annual reports, `FRED`, official exchange orderbooks)—never unverified social rumors or unadjusted price charts.
-- Enforce accounting identities programmatically: `Assets == Liabilities + Equity`, reconcilable `Net Income -> CFO -> FCFF`, and DCF terminal growth `g` bounded strictly below long-run nominal GDP / risk-free rate (`g < WACC`).
+- Enforce accounting identities programmatically: `Assets == Liabilities + Equity`, reconcilable `Net Income -> CFO -> FCFF`, and `g < WACC` for a constant-growth perpetuity. Check growth against sustainable long-run economic growth in the same currency and inflation basis.
 
 ## 3. Leakage-free quantitative backtesting
 
@@ -21,7 +21,7 @@ description: "Activate for corporate finance, capital markets, stock/equities an
 - **Net-of-Cost Realism**: Deduct realistic bid-ask spread, exchange maker/taker fees, borrow/funding rates, FX rollover swaps, and market-impact slippage on every simulated trade before reporting returns.
 - **Out-of-Sample Discipline**: Validate via chronological walk-forward splits (never random K-fold!), report `Sharpe`, `Sortino`, `Calmar`, `Max Drawdown`, `Turnover`, and `Hit Rate / Payoff Ratio`, and penalize multiple-hypothesis parameter mining.
 
-## 4. Ruin-prevention risk & leverage controls (Stock, FX, Crypto)
+## 4. Portfolio risk & leverage controls (Stock, FX, Crypto)
 
-- Size positions from **worst-case stop/liquidation loss**, never upside conviction: cap single-idea equity risk (typically `<= 0.5%–2.0%` of liquid risk capital) and apply fractional (`<= 0.25x–0.5x`) rather than full Kelly sizing.
+- Use explicit risk budgets and stress loss scenarios including price gaps and failed execution. Stops do not guarantee a loss limit. Apply a sizing formula only after verifying its distribution and liquidity assumptions.
 - Account explicitly for **Forex (`FX`) pip/lot leverage**, **Crypto perpetual funding spikes & liquidation cascades**, **DEX AMM impermanent loss & MEV slippage**, and **exchange counterparty / custody concentration risk**.

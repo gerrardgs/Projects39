@@ -6,7 +6,9 @@ How to combine **Projects 39**'s 20 universal rules and 36 core skills with the 
 
 ## 1. Golden Rule: Selective Progressive Disclosure Beats Global Dumping
 
-Even though Antigravity loads skills progressively (reading only `name` + `description` at session startup and opening `SKILL.md` on demand), installing **300+ skills globally** still injects 300+ descriptions into every conversation turn and increases skill-routing collisions.
+**Starting from a social post?** Follow the [intake procedure](../.agents/skills/agent-harness-setup-guardrails-and-subagents/references/social-skill-intake.md). Use the [register](../.agents/skills/agent-harness-setup-guardrails-and-subagents/assets/social-skill-leads.csv) to find an existing skill. The CLI and bundle examples below do not apply to these leads.
+
+[Google documents](https://antigravity.google/docs/skills.md) progressive loading of skill descriptions and full instructions. A large catalog can still add overhead. The following counts are starting points to test against actual discovery and usage.
 
 - **Keep global skills (`~/.gemini/config/skills/`) lean**: Only 5–15 truly universal skills you use across every folder.
 - **Install specialized domain skills per workspace (`.agents/skills/`)**: Add only the 3–12 extra skills relevant to that specific repository, client, or studio folder.
@@ -29,10 +31,11 @@ Even though Antigravity loads skills progressively (reading only `name` + `descr
 | **`testing`** | ~14 | `tdd-workflows-tdd-cycle`, `e2e-testing-patterns`, `unit-testing-test-generate`, `bats-testing-patterns` | `software-development-lifecycle`, `universal-quality-audit-and-mastering` |
 | **`general`** | ~7 | `accessibility-compliance-accessibility-audit`, `article-illustrations`, `context-management-context-save` | `digital-design-and-prototyping`, `writing-and-editorial-mastery` |
 
-### Selective CLI Search & Installation Commands
+### Optional CLI search and installation
  *(Always inspect installed third-party `SKILL.md` files once before committing them to your repo, per rule [`04-security-privacy-and-safety`](../.agents/rules/04-security-privacy-and-safety.md).)*
 
 ```bash
+# These upstream examples may download and run code. Review the package and version first.
 # 1. Search by domain keyword
 npx @rmyndharis/antigravity-skills search business
 npx @rmyndharis/antigravity-skills search kubernetes
@@ -40,16 +43,16 @@ npx @rmyndharis/antigravity-skills search kubernetes
 # 2. Install one targeted skill into the current workspace (.agents/skills/)
 npx @rmyndharis/antigravity-skills install business-analyst
 
-# 3. Install by curated bundle or tag
+# 3. Install a curated bundle and list installed skills
 npx @rmyndharis/antigravity-skills install --bundle core-dev
-npx @rmyndharis/antigravity-skills install --tag security
+npx @rmyndharis/antigravity-skills installed
 ```
 
 ---
 
 ## 3. Sharing Skills Across Local Workspaces Without Copying (`skills.json`)
 
-Instead of copying folders into every project on your machine, register **Projects 39** (or **Projects 23 / 24**) inside any workspace's `.agents/skills.json` with optional `include_only` filtering:
+The following configuration is an example for clients that support a shared manifest. Verify the schema in your client and check which skills actually load. A remote session may lack access to local absolute paths. Keep the original skill folders available as a fallback.
 
 ```json
 {
@@ -77,13 +80,13 @@ Instead of copying folders into every project on your machine, register **Projec
 | **Projects 39** *(this repo)* | **Universal Antigravity & All-AI Operating System Across IT & Non-IT** (20 universal rules, 36 cross-domain skills, 9 Antigravity playbooks, 18 reference, casebook, recruitment & certification manuals) | Every workspace—agent harnesses/guardrails, business, `Stock/FX/Crypto` markets, `Senior->CEO` leadership, `Requirements->Control` & work dashboards, design/posters, production/bumpers, AI/data, security, Web3, quantum, hardware, software, `roadmap.sh` practice, `JobHunter`/portfolios, languages/exams, or personal life |
 | **Projects 23** | **Deep Production Software Engineering** (40 verified coding lifecycle & domain skills, CI linters, `tech-lookup.mjs`, runnable Node/Python service templates) | Heavy backend, distributed systems, ML/RAG, cloud SRE, and strict CI codebases |
 | **Projects 24** | **Deep Digital Design, Front-End & Media Pipelines** (52 design/UI/media skills, 470+ design references, Figma -> DTCG token compiler, axe-core & FFmpeg pipelines) | Production design systems, WCAG/Lighthouse-critical web/mobile apps, commercial media pipelines |
-| **Projects 29** | **Deterministic Motion Graphics Studio (`frame = f(t)`)** (11-folder self-contained episode generator + `check-variation.mjs` registry uniqueness enforcement) | Serialized short-form/long-form video studios requiring mathematical frame determinism and guaranteed episode-to-episode visual/sonic uniqueness |
+| **Projects 29** | **Deterministic Motion Graphics Studio (`frame = f(t)`)** (11-folder self-contained episode generator + `check-variation.mjs` registry uniqueness enforcement) | Serialized short-form/long-form video studios requiring mathematical frame determinism and review of episode-to-episode variation |
 
 ---
 
 ## 5. High-Leverage Official Antigravity Marketplace Plugin Shelves
 
-Open **Plugins -> Marketplace** in the Antigravity App (or ask the agent to search via `search_marketplace`) when your task touches external platforms or specialized viewers:
+Check your installed client’s marketplace, publisher, permissions and current account eligibility. The examples below are candidates whose availability varies.
 
 - **Google Workspace**: Google Drive, Google Docs, Google Sheets, Gmail, Calendar (live office & business ops).
 - **Build with Google**: Gemini API, Firebase, Flutter/Dart, Android CLI & Device Hub, Chrome DevTools, Google Maps Platform, Google Developer Knowledge.
@@ -92,4 +95,4 @@ Open **Plugins -> Marketplace** in the Antigravity App (or ask the agent to sear
 - **Science & Research**: Scientific Literature (OpenAlex, arXiv, bioRxiv, Europe PMC, ClinicalTrials, openFDA, interactive Citation Audit & Dataset Viewers), Structural Biology (AlphaFold, PDB, Mol* 3D Sidecar Viewer), Genomics, Chemistry (RDKit, ChEMBL, PubChem), Mass Spectrometry, Earth Science.
 - **Productivity & Business**: GitHub, Notion, Linear, Obsidian, Stripe, Zapier, Supabase, Cloudflare, Vercel, Context7.
 
-For the full verified table of live Marketplace catalog IDs (`antigravity-plugins-official/...` and `antigravity-plugins-partners/...`) alongside headless local CLIs, see [`UNIVERSAL-TOOLKIT.md`](UNIVERSAL-TOOLKIT.md). For primary standards and peer-reviewed papers, see [`UNIVERSAL-REFERENCES.md`](UNIVERSAL-REFERENCES.md).
+For a list of candidate Marketplace catalog IDs (`antigravity-plugins-official/...` and `antigravity-plugins-partners/...`) alongside headless local CLIs, see [`UNIVERSAL-TOOLKIT.md`](UNIVERSAL-TOOLKIT.md). For primary standards and peer-reviewed papers, see [`UNIVERSAL-REFERENCES.md`](UNIVERSAL-REFERENCES.md).

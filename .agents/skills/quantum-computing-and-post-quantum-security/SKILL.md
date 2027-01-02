@@ -22,8 +22,8 @@ Before designing a quantum circuit, answer three questions quantitatively:
 
 ## 3. Enterprise Post-Quantum Cryptography (`PQC`) Migration Playbook
 
-**Urgency**: Adversaries harvesting encrypted traffic today (*"Harvest Now, Decrypt Later"*) can decrypt data with multi-year confidentiality lifetimes once cryptographically relevant quantum computers (`CRQCs`) arrive. Follow **NIST IR 8547 (finalized October 2026)** and **NSA CNSA 2.0**:
-- **Hard Deadlines (`NIST IR 8547`)**: Legacy quantum-vulnerable public-key algorithms (`RSA`, `ECDSA`, `EdDSA`, `ECDH`, finite-field `DH`—broken by Shor's algorithm) are **deprecated after 2030** and **disallowed after 2035** (`AES-256` and `SHA-384/SHA-512` remain quantum-safe against Grover's quadratic speedup).
+**Planning horizon.** Consider long-lived confidentiality needs and the time it takes to replace deployed hardware. Assess binding requirements for the organization.
+- [NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf) sets a transition under NIST standards and guidelines. Quantum-vulnerable public-key cryptography is deprecated after 2030 and disallowed after 2035. Some US federal systems have earlier deadlines. Check the applicable profile before selecting algorithms and parameters.
 - **Approved Replacement Standards**:
   - *Key Encapsulation / TLS & VPN Key Exchange*: **NIST FIPS 203 (`ML-KEM`, e.g. `ML-KEM-768` / `ML-KEM-1024`)**, often deployed initially in **hybrid mode** (`X25519MLKEM768` in TLS 1.3 / SSH) during transition; **HQC** selected (March 2025) as code-based backup KEM.
   - *Digital Signatures (Code Signing, PKI, Auth)*: **NIST FIPS 204 (`ML-DSA`)** primary lattice signature; **NIST FIPS 205 (`SLH-DSA`)** conservative stateless hash-based signature; **FIPS 206 (`FN-DSA`)** compact lattice signature (in development).

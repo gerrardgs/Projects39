@@ -26,9 +26,11 @@ Combines broadcast/cinema post-production standards (**Projects 24**) with deter
 ## 3. Photo Retouching & Web/Print Export Hygiene
 
 - **Non-destructive RAW workflow**: Preserve natural skin texture and true product colors; verify any required regulatory disclosures for commercial/AI retouching.
-- **Privacy & Delivery**: Strip unintended EXIF GPS coordinates, camera serial numbers, and local file-path XMP metadata before public upload while preserving copyright/C2PA Content Credentials when desired. Export responsive web sets (`AVIF`, `WebP`, `sRGB JPEG`) or print-ready `PDF/X` (`300 DPI`, documented `CMYK` ICC profile, `3 mm` / `0.125 in` bleed).
+- **Privacy & Delivery**: Strip unintended EXIF GPS coordinates, camera serial numbers, and local file-path XMP metadata before public upload while preserving copyright/C2PA Content Credentials when desired. Export responsive web sets (`AVIF`, `WebP`, `sRGB JPEG`) or print-ready `PDF/X` (job-specific effective PPI, ICC profile and bleed size, e.g. 0.125 in = 3.175 mm).
 
 ## 4. Technical Mastering & Accessibility QC
+
+- **Transcript and code-driven edits.** Keep source timecodes with each proposed cut. Listen across the join for clipped speech, retime captions and compare the edited meaning with the source. For a generated sequence, compare the first, middle and last rendered frames against the timeline. Check that missing assets surface visibly and the export leaves the master intact.
 
 Run objective verification before publishing:
 - **Stream & Duration QC (`ffprobe`)**: Exact resolution, constant frame rate, pixel format (`yuv420p` for universal web playback), `+faststart` moov atom for instant streaming, and synced audio/video duration.

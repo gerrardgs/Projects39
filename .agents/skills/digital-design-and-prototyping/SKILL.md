@@ -25,11 +25,13 @@ Design and implement **every real-world state** for every screen and component:
 - **Non-negotiable WCAG 2.2 AA checks**:
   - Semantic HTML landmarks and controls (`<button>`, `<nav>`, `<main>`, `<dialog>`, `<label>`) before custom ARIA
   - Measured contrast `>= 4.5:1` for normal text, `>= 3:1` for large text and UI boundaries/icons
-  - Touch targets `>= 44x44 px` (never below the WCAG 2.2 minimum `24x24 px`)
+  - Aim for 44 × 44 CSS px. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) SC 2.5.8 AA uses 24 × 24 CSS px with exceptions including spacing. SC 2.5.5 enhanced is AAA.
   - Full keyboard operability (`Tab`, `Shift+Tab`, `Escape`, arrow keys) and `prefers-reduced-motion` support
   - Honest UX: zero dark patterns, fake urgency, or hidden opt-outs
 
 ## 4. Data Visualization Craft
+
+- For architecture or process diagrams, trace one real example from input to outcome. Label arrows with the data or action transferred. Distinguish observed relationships from assumptions, include a text equivalent and check for clipped labels at the smallest intended size.
 
 - Pick chart geometry from the question (trend -> line, comparison -> sorted horizontal bar, distribution -> histogram/box, part-to-whole with `<= 5` parts -> stacked bar).
 - Label series directly where possible, start bar axes at zero, use color-blind-safe palettes + shape/pattern cues, and include a concise text takeaway + accessible data table fallback.

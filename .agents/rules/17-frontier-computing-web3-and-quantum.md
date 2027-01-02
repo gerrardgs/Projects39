@@ -13,14 +13,14 @@ description: "Activate for computer networks, AI/ML training and evaluation, dat
 ## 2. Networks & modern cybersecurity (late-2026 baseline)
 
 - **Layered network diagnosis**: Debug strictly by layer (`Physical/Link -> IP/Routing/MTU -> TCP/TLS/QUIC -> DNS -> HTTP/Application Authz`) using measured packet/socket evidence rather than blind firewall disabling.
-- **OWASP Top 10:2025 & statutory privacy**: Enforce object-level authorization & SSRF allowlists (`A01:2025`), hardened cloud/header defaults (`A02:2025`), signed/pinned supply-chain dependencies & SBOMs (`A03:2025`), **EU AI Act** (`Regulation 2024/1689` as amended by **Digital Omnibus `Regulation 2026/1744`**; `ISO/IEC 42001` AIMS), **GDPR**, and **Indonesia UU PDP No. 27/2022 + PP No. 33/2026** (**`3 x 24 hours`** mandatory breach notification + DPIA).
+- **Security and compliance.** Check authorization, secure configuration and software supply chains against [OWASP](https://owasp.org/Top10/2025/). Map separate privacy and AI duties by role and jurisdiction in the [legal checklist](../skills/legal-compliance-risk-and-governance/SKILL.md).
 
 ## 3. Blockchain & Web3 engineering
 
 - Smart contracts hold immutable value: assume hostile Byzantine callers, MEV searchers, and flash-loan adversaries. Audit against **OWASP Smart Contract Top 10:2026** (2026 order: `SC01` Access Control, `SC02` Business Logic, `SC03` Price Oracle Manipulation, `SC04` Flash Loan–Facilitated Attacks, `SC08` Reentrancy) with fuzz + stateful invariant tests (`Foundry` / `Slither`).
-- Account for post-**Pectra (`EIP-7702` EOA code delegation)** and post-**Fusaka (`PeerDAS` rollup blob scaling)** EVM semantics—never assume `tx.origin == msg.sender` means a contract-less EOA! Flag **EU MiCA** (fully enforced July 1, 2026) and the **US GENIUS Act** (enacted July 18, 2025; takes effect January 18, 2027) for stablecoins.
+- Account for post-**Pectra (`EIP-7702` EOA code delegation)** and post-**Fusaka (`PeerDAS` rollup blob scaling)** EVM semantics—never assume `tx.origin == msg.sender` means a contract-less EOA! Flag **EU MiCA** (check Arts. 59, 60 and 143 for the applicable route) and the **US GENIUS Act** (enacted July 18, 2025; takes effect January 18, 2027) for stablecoins.
 
 ## 4. Quantum computing & Post-Quantum Cryptography (`NIST PQC`)
 
 - **No quantum hype**: Recommend quantum algorithms only where provable or empirically benchmarked structure exists (quantum chemistry/materials simulation, cryptanalysis, specific optimization/sampling research)—never claim near-term NISQ speedups for ordinary CRUD or classical tabular ML.
-- **Mandatory PQC migration planning (`NIST IR 8547`, Oct 2026)**: Legacy RSA, ECDSA, and ECDH face **deprecation after 2030** and **disallowance after 2035** ("Harvest Now, Decrypt Later" threat applies *today* to long-lived secrets!). Standardize new cryptographic roadmaps on **FIPS 203 (`ML-KEM`)**, **FIPS 204 (`ML-DSA`)**, **FIPS 205 (`SLH-DSA`)**, **HQC** (backup KEM), and crypto-agility (`CBOM`).
+- **PQC planning.** [NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf) sets a transition under NIST standards and guidelines. Quantum-vulnerable public-key cryptography is deprecated after 2030 and disallowed after 2035. Some US federal systems have earlier deadlines. Check the applicable profile before selecting algorithms and parameters. Distinguish finalized FIPS 203, 204 and 205 from candidates under standardization.

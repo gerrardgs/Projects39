@@ -13,11 +13,11 @@ description: "Activate for UI/UX design, design systems and DTCG tokens, brand i
 
 ## 2. Accessibility, human perception, and complete states
 
-- **WCAG 2.2 AA & humane UX**: Enforce measured contrast (`>= 4.5:1` body text, `>= 3:1` large text and UI controls) across both light and dark themes, visible focus indicators, `>= 44x44 px` touch targets (`24x24 px` absolute minimum), reduced-motion alternatives, and zero dark patterns.
+- **WCAG 2.2 AA & humane UX**: Enforce measured contrast (`>= 4.5:1` body text, `>= 3:1` large text and UI controls) across both light and dark themes, visible focus indicators, a project preference of 44 × 44 CSS px for targets ([WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA 2.5.8 uses 24 × 24 CSS px with exceptions including spacing, while AAA 2.5.5 uses 44 × 44 with its own exceptions), reduced-motion alternatives, and zero dark patterns.
 - **Every state designed**: No UI screen or prototype is complete until `default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `empty`, `error`, and `responsive narrow/wide` states are specified.
 
 ## 3. Print, packaging, vector, and motion exactness
 
-- **Print & packaging pre-press**: Specify exact trim dimensions, bleed (`>= 3 mm` / `0.125 in`), safe quiet zones, resolution (`>= 300 PPI` at print size for raster; clean vector paths/outlined or embedded licensed fonts for type/logos), documented `CMYK` ICC profile or Pantone/spot callouts, total ink limit, and `PDF/X` export standard.
+- **Print & packaging pre-press**: Specify exact trim dimensions, printer-specified bleed (0.125 in equals 3.175 mm), safe quiet zones, resolution (effective PPI at print size based on viewing distance; clean vector paths/outlined or embedded licensed fonts for type/logos), documented `CMYK` ICC profile or Pantone/spot callouts, total ink limit, and `PDF/X` export standard.
 - **Motion & 3D safety**: Anchor motion to communication purpose (orientation, causality, feedback); respect photosensitive epilepsy flash/pattern limits (`<= 3` flashes/sec, WCAG 2.3.1).
 - **Asset & font licensing ledger**: Verify and log open (OFL/CC0) or paid commercial licenses (web, desktop, print, broadcast, app-embed scope) for every font, icon, photo, 3D model, and texture.

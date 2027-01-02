@@ -25,19 +25,20 @@ Before any important work leaves your desk—whether it is a production release,
 ## 4. Pass 4: Safety, Security, Legal & Accessibility Gate
 
 - **Secrets & Privacy**: Zero API keys, internal URLs, private PII, or unintended EXIF GPS/device serial metadata in public exports.
-- **Accessibility & Inclusivity**: WCAG 2.2 AA contrast (`4.5:1` text, `3:1` UI), keyboard/screen-reader usability, synced captions on video, flash safety (`<= 3` flashes/sec), plain readable typography.
+- **Accessibility.** For [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/), check normal text at `4.5:1`, large text at `3:1` and essential component or graphic details at `3:1` against adjacent colors, subject to the criteria’s exceptions. Check keyboard operation, screen-reader output and captions where applicable. Prefer no flashing. For flashing content, evaluate every one-second window under [SC 2.3.1](https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold).
 - **Licensing & Disclosures**: Fonts, images, audio samples, code libraries, and AI/endorsement disclosures verified and recorded.
 
-- **Practitioner Failure Cross-Check (`Cases 01–40`)**: Before issuing `PASS`, match the deliverable against its domain's classic real-world failure cases (`12x` annual/monthly LTV mismatch, `BOLA` tenant leak, `100% K` poster QR, two-pass `-ar 48000` `ebur128`, train/test leakage) in [`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
+- **Compare a known failure.** Select a relevant [case](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md). For instance, recompute customer value with consistent monthly units, inspect printed codes on the final stock, or remeasure the exported master independently. Record the evidence that would uncover a failure.
 
 ## 5. Pass 5: Adversarial Pre-Mortem & Readiness Scorecard
 
-Adopt the mindset of the toughest critic (skeptical customer, hostile attacker, strict editor, senior staff engineer) and try to break the work. Output a crisp **Mastering Verdict**:
+Use the failure most likely to change the decision. Hold release when a required check is missing or failed. Use a conditional pass only for minor issues that do not affect acceptance, safety or correctness. Record each unresolved item and who can resolve it.
 
 ```text
 Verdict:            PASS | PASS WITH MINOR FIXES | HOLD (BLOCKERS FOUND)
 Critical Blockers:  <must-fix errors in truth, math, safety, or broken functionality>
 High-Leverage Polish: <specific cuts or tightenings that raise quality most>
 Verified Checks:    <exact tests, meters, formulas, or sources confirmed>
-Human Sign-Offs:    <items needing human judgement or licensed legal/CPA/PE/medical review>
+Remaining checks:   <what was untested, why and who can resolve it>
+Human Sign-Offs:    <items needing human judgment or professional review>
 ```

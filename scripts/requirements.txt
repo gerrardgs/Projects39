@@ -1,0 +1,3 @@
+# Only needed for the offline Markdown and configuration checker.
+markdown-it-py>=2.2.0,<5
+PyYAML>=6.0.3,<7

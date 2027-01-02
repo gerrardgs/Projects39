@@ -1,6 +1,6 @@
 # Universal Prompt Library (All Aspects of Work & Life)
 
-Copy, paste, and customize `<placeholders>` inside **Google Antigravity** (App, IDE, or CLI `agy`) or any compatible AI assistant. Each prompt explicitly invokes the matching skill and rule gates so outputs stay concrete, verified, and slop-free.
+Replace each `<placeholder>` with your own details. Check which commands and [skills](../.agents/SKILLS.md) your assistant can use. If a command is unavailable, describe the action in ordinary language and supply the relevant instructions. Review external actions and sensitive inputs before running a prompt.
 
 ---
 
@@ -35,8 +35,8 @@ as a standalone side-pane Artifact.
 ```text
 /automation Use the automation-and-personal-systems skill. Help me set up a scheduled automation
 running <every weekday at 8:30 AM in Asia/Jakarta> that <checks X and writes a concise digest to Y>.
-Run one live test first to verify narrow agent_permissions, remind me it starts DISABLED, and
-show the <automation-card> so I can enable it.
+Preview the task without external actions. Show the permissions, timezone, next run and Paused state.
+Leave it paused for review.
 ```
 
 ### 1.5 Crystallize Session Into Permanent Skill (`/learn`)
@@ -50,7 +50,19 @@ valid YAML frontmatter) and add it to .agents/SKILLS.md without overwriting exis
 ```text
 Use the antigravity-power-workflows skill. We need to audit all items under <@folder/> against
 <criteria>. Fan out parallel flash-tier workers via run_workflow with a strict JSON output schema
-and a with_budget guard, then aggregate confirmed issues ranked by severity into one Artifact.
+and a tested runtime limit, then aggregate confirmed issues ranked by severity into one Artifact.
+```
+
+### 1.7 Refresh a saved reference and test a new idea
+```text
+Use Projects 39 for <task, audience, region and time period>. Start with the closest local skill
+and one relevant example. If you can access the project, use the source review guide and the
+practice library. Otherwise, work from the material I provide and say what is unavailable.
+Identify the assumption most likely to change the result. Check the current primary source,
+then look outside the saved list for an independent source, counterexample or new approach.
+Show the dated evidence and any disagreement. Separate the idea from the facts. Apply one
+original adaptation to my task, test it against a baseline where feasible and report the result.
+If the evidence is incomplete, state exactly what remains unresolved and when to check again.
 ```
 
 ---
@@ -173,7 +185,7 @@ any rating not visible in the datasheet as UNVERIFIED.
 ```text
 Use the hardware-electronics-and-engineering skill. Subsystem currents and duty cycles: <list>.
 Target runtime: <hours/days> at <ambient temp>. Compute rail power budgets and battery Wh sizing
-with >= 25% derating in Python, audit <@bom.csv> for footprint/dielectric/lifecycle traps, and
+with component-specific limits and justified margins in Python, audit <@bom.csv> for footprint/dielectric/lifecycle traps, and
 suggest pin-compatible second-source alternates.
 ```
 
@@ -291,7 +303,7 @@ recommend an open-licensed (OFL) display/body/mono font trio, and specify logo c
 ### 8.2 Print & Packaging Pre-Press Preflight Audit
 ```text
 Use the brand-graphic-and-print-design skill and rule 13. Prepare or audit <@packaging-or-print.pdf>
-for <offset / digital print house, trim size>. Verify bleed (>= 3 mm), safe quiet margins, >= 300 PPI
+for <offset / digital print house, trim size>. Verify job-specific bleed, safe quiet margins, viewing-distance-appropriate
 effective raster resolution, 100% K-only small body text and barcodes, overprint spot-color dielines,
 embedded/outlined licensed fonts, and PDF/X export settings.
 ```
@@ -437,7 +449,7 @@ harness measuring Recall@K, faithfulness, abstention accuracy, latency p95, and 
 /boost Use the networking-cybersecurity-and-qa-qc skill and rule 04. Target: <network symptom or @repo>.
 Run a bottom-up L1->L7 diagnostic (link/MTU, IP routing/BGP, DNS TTL/DNSSEC, TLS 1.3/QUIC chain, HTTP)
 and audit against OWASP Top 10:2025 (A01 Broken Access Control + SSRF, A02 Misconfiguration, A03 Software
-Supply Chain Failures), outputting safe reproduction checks, least-privilege fixes, and 72h/3x24h IR timers.
+Supply Chain Failures), outputting safe reproduction checks, least-privilege fixes, and jurisdiction-specific incident notification criteria and clocks.
 ```
 
 ### 10.4 Non-IT Industrial, Retail, F&B, or Service `QA` vs `QC` (`DMAIC`, `FMEA`, `CAPA`)
@@ -495,8 +507,8 @@ EQUATOR guidelines, and verify every DOI/PMID verbatim (labeling any unretrievab
 ### 11.4 Privacy & AI Regulatory Gap Matrix (`GDPR`, `UU PDP PP 33/2026`, `EU AI Act Omnibus 2026`)
 ```text
 Use the legal-compliance-risk-and-governance skill and docs/WORLD-STATE-2026-BASELINE.md. System:
-<product, data flows, AI features, jurisdictions>. Map obligations across GDPR (72h breach), Indonesia
-UU PDP No. 27/2022 & PP No. 33/2026 (mandatory 3 x 24h breach notification), EU AI Act + Digital Omnibus
+<product, data flows, AI features, jurisdictions>. Map GDPR Arts. 33–34 by role, risk, awareness, recipient and timing. Compare Indonesia
+UU PDP No. 27/2022 Art. 46 (3 × 24h) and the separate PP 33/2026 effective date, EU AI Act + Digital Omnibus
 2026/1744 timelines (Art. 50 active Aug 2026; Art. 50(2) marking for existing systems Dec 2026; Annex III Dec 2027; Annex I Aug 2028), and ISO 42001/31000 for legal counsel review.
 ```
 
@@ -534,7 +546,7 @@ timed [TEST MODE] prompt first (withhold answers/hints!), then grade on the offi
 Use the agent-harness-setup-guardrails-and-subagents skill and rules 04 and 06. Target stack:
 <Google Antigravity workspace OR Python/TypeScript custom agent>. Design (1) an idempotent < 5-min
 setup & smoke test (.env.example, pinned lockfiles), (2) a "Model Proposes, Harness Executes" loop
-with JSON Schema tool validation, retry/token/time budgets (with_budget), and OpenTelemetry traces,
+with JSON Schema tool validation, retry/token/time budgets (verified in the runtime), and OpenTelemetry traces,
 and (3) all 5 deterministic guardrail layers (input quarantine, risk-tier IAM, hooks, output filter, sandbox).
 ```
 
@@ -554,13 +566,13 @@ Income quality of earnings), compute FCFF, WACC, and ROIC-WACC spread in Python,
 Terminal-Growth sensitivity matrix with bear/base/bull assumptions and a non-advisory notice.
 ```
 
-### 12.4 Stock, Forex (`FX`) & Crypto Leakage-Free Quant Backtest + Ruin-Proof Sizing
+### 12.4 Stock, Forex (`FX`) & Crypto Leakage-Free Quant Backtest + Position Sizing Under Stress
 ```text
 Use the finance-stock-forex-and-crypto-markets skill and rule 20. Strategy & market: <Equities |
 Forex pair & account currency | Crypto spot/perps/DEX LP>. Audit for point-in-time look-ahead and
 survivorship bias first; deduct realistic spread, fees, slippage, FX rollover/perp funding, or AMM
 impermanent loss; validate via walk-forward OOS splits (Sharpe, Sortino, Max Drawdown); and compute
-exact stop-based lot/unit sizing capped at <= 1% equity risk (Quarter-Kelly ceiling).
+planned stop-based sizing for an illustrative 1% risk budget. Model gaps, liquidity, fees and fills beyond the stop.
 ```
 
 ### 12.5 Motion Bumper / Alpha Stinger (`1.5–3.5s`) & Large-Format Poster (`10ft / 3ft / 1ft`) Spec
@@ -601,20 +613,21 @@ and issue an Adopt / Trial / Assess / Hold verdict.
 
 ### 12.9 `roadmap.sh` Guided Skill Tree + Graded `Beginner -> Intermediate -> Advanced` Capstone Coach
 ```text
-/grill-me Use the hardskills-accelerated-learning and jobhunter-career-strategy-and-portfolio skills
-plus docs/LEARNING-PATHS.md Sections 6–7. Target track: <AI Engineer | Full-Stack | DevSecOps | Data
-Engineer | Product Manager | Design Systems | Quant Markets | Non-IT Operations>. First run a 5-question
-closed-book diagnostic to locate my exact node on the dependency graph, then prescribe my 80/20 study
-sequence and 3 graded proof-of-work builds (Beginner -> Intermediate -> Advanced) ready for GitHub/portfolio review.
+Use hardskills-accelerated-learning and docs/LEARNING-PATHS.md sections 6–7 for <target>.
+Choose one entry from the practice library or a worksheet I supply. If unavailable, use an explicitly
+fictional drill. Give me five short diagnostic questions, then wait. Identify the first prerequisite
+I missed. Plan three builds with increasing scope, one acceptance check each and an unfamiliar
+follow-up task. Explain what I could show a reviewer without exposing private work.
 ```
 
 ### 12.10 Real-World Production Failure Case Drill & Step-by-Step Practitioner Solver
 ```text
-/grill-me Use docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md (Sections 2–5) and the matching domain
-skill. Mode: <1: Help me solve our live production/operational failure: SYMPTOM | 2: Run an interactive
-incident & system-design simulator pitching me a real Hacker News / r/ExperiencedDevs / Non-IT failure
-case (e.g., cache stampede, dual-write, TOCTOU oversell, chatty agent N+1 tools, leaky backtest, muddy
-PDF/X poster) where I must diagnose root cause and design the step-by-step fix + permanent guardrail>.
+Use the practice and case study guide and the matching domain skill. Mode <live symptom | rehearsal>.
+For live work, clarify impact, ownership and rollback constraints before recommending changes.
+For a rehearsal, cite an original report or use a labeled composite from the Projects 39 casebook.
+Show only the symptom and context. Let me propose two explanations and one test before revealing
+the evidence. Compare my diagnosis with the documented outcome, identify one unknown and ask me
+to design a repeatable prevention check. Keep proposed and observed results separate.
 ```
 
 ### 12.11 Pre-Application Verified Fact-Sheet Audit & 3-Tier (`Master -> Role -> Vacancy`) ATS CV Scorer
@@ -666,9 +679,107 @@ and (4) pair each credential 1:1 with a shipped capstone from docs/ROADMAP-MASTE
 ### 12.16 Proctored Certification Exam Simulator & Closed-Book Domain Diagnostic
 ```text
 /grill-me Use docs/GLOBAL-CERTIFICATIONS-AND-CREDENTIALS-PLAYBOOK.md Section 3 and the
-hardskills-accelerated-learning skill. Target exam: <AWS MLA-C02 / SAA-C03 | Google Cloud Pro ML Engineer |
+hardskills-accelerated-learning skill. Target exam: <AWS Machine Learning Engineer – Associate / SAA-C03 | Google Cloud Pro ML Engineer |
 Microsoft AI-103 / AI-300 / DP-700 | Databricks GenAI | CNCF CKAD/CKA | CompTIA Security+ / ISC2 CC / CISSP |
 IAPP AIGP / ISO 42001 | PMI PMP/CAPM | Scrum.org PSM/PSPO | ISTQB CTFL 4.0 | ASQ CSSGB | CFA / FRM | BNSP>.
 Run a timed 10-question scenario-based diagnostic in [TEST MODE] (withhold hints/answers until I submit!),
 grade by official exam domain weights, explain distractor traps, and build a spaced-retrieval + lab plan.
 ```
+
+---
+
+## 13. Prompts for review, decisions and learning
+
+Adapted from the ten themes on [Generasi AI slides 2–6](https://www.instagram.com/p/DhmHTo1I_IL/?img_index=2). Each prompt works as a separate request. Answer in the language of the task. Treat simulated roles as viewpoints from one model. Verify important claims independently.
+
+For an example, use the [automation lab](../.agents/skills/automation-and-personal-systems/references/automation-and-migration-lab.md). To compare two prompts, keep the input and scoring criteria fixed. The [offline library](../.agents/skills/hardskills-accelerated-learning/assets/practice/index.html) includes the text and a check for each prompt under **Prompt practice**.
+
+### 13.1 Challenge the assumptions
+```text
+Review <plan> from the perspective of a skeptical competitor. Pick up to three assumptions that
+matter most. For each, describe how it could fail, an early warning I could observe and one
+affordable test. End with the finding most likely to change my decision.
+```
+
+**Check** — Each warning is measurable. An assumption can be rejected by the proposed test.
+
+### 13.2 Compare three perspectives
+```text
+Consider <decision> through three lenses I specify, or use customer, operations and finance. For
+each, give a recommendation, its evidence and the strongest objection from another lens. Identify
+the unresolved trade-off and recommend a next step. Label the perspectives as simulated.
+```
+
+**Check** — Every factual claim has evidence. The three perspectives count as one model’s analysis.
+
+### 13.3 Work backward from a result
+```text
+Define the observable result for <goal> by <date>. Work backward through the milestones that must
+precede it. Give each milestone an owner, a dependency and a completion test. Flag the first
+impossible dependency and choose one action I can take today.
+```
+
+**Check** — Read the plan forward. Each dependency must be satisfied before its dependent step.
+
+### 13.4 Diagnose a knowledge gap
+```text
+Compare my notes <notes> with the requirements for <task>. Separate errors from missing information.
+Pick the gap most likely to cause a mistake and ask one question that would reveal it. Wait for my
+attempt before giving a hint or correction.
+```
+
+**Check** — Use a new example to check understanding. Avoid inferring ignorance from an omission alone.
+
+### 13.5 Run a project pre-mortem
+```text
+Imagine <project> failed six months after launch. Give up to five plausible causes, distinguishing
+observed risks from conjecture. Rank them by likely impact and explain the ranking. For each, name a
+warning signal, an owner and a preventive step we could try this week.
+```
+
+**Check** — The scenario is explicitly hypothetical. Each prevention step addresses its own failure mechanism.
+
+### 13.6 Interview for a better brief
+```text
+Help me specify <task>. Start from the facts I supplied. Ask the single unanswered question most
+likely to change the result, then wait. Continue only while an answer would change scope, risk or
+success criteria. Stop after ten questions at most. Summarize the brief and any assumptions.
+```
+
+**Check** — If the brief is already sufficient, answer immediately. Otherwise check that the first question changes a real choice.
+
+### 13.7 Explain at three levels
+```text
+Explain <concept> to a curious twelve-year-old, a new practitioner and a specialist. Use the same
+example at all three levels. Identify what each simplification leaves out. Finish with one analogy
+and describe where it breaks down.
+```
+
+**Check** — The core mechanism stays consistent. The specialist explanation repairs the earlier simplifications.
+
+### 13.8 Compare options and test the weights
+```text
+Compare <options> for <priorities>. Apply hard constraints first. Define a 1–10 scale and weights
+totaling 100%. Show evidence for each score and mark unknowns. Calculate weighted scores for
+complete rows. Change one important weight, rebalance the rest and show when the winner changes.
+```
+
+**Check** — Recalculate the totals. A disqualified option cannot win, and missing evidence stays visible.
+
+### 13.9 Shorten a draft without losing meaning
+```text
+Edit <draft> for <audience>. Aim to reduce the word count by about 30% where feasible. Preserve the
+voice, numbers, conditions, caveats and attribution. Return the revision, both word counts and the
+most important edit. Explain any trade-off if the target would distort the meaning.
+```
+
+**Check** — Check every number, negation and condition against the original. Recount with the same method.
+
+### 13.10 Plan a month of focused practice
+```text
+Build a 30-day plan for <skill> using <minutes per day>. Choose a few high-value subskills based on
+my target task. Treat 80/20 as a heuristic. Set a baseline, daily drills, weekly checks and a final
+unfamiliar task. Identify a common mistake and when to revise the plan.
+```
+
+**Check** — The schedule fits the time budget. Compare initial and final attempts against the same rubric.

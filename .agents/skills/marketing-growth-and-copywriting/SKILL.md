@@ -38,6 +38,8 @@ Structure persuasive pages in the order buyers make decisions:
 
 ## 4. Growth Experiment Card
 
+For templated search pages, review a complete record, a sparse record and a duplicate before expanding the set. Hold pages that add no distinct answer. For AI search visibility, keep the query, service, date, cited URL and a check that the citation supports the answer. Separate observed citations from referral traffic and conversions.
+
 ```text
 Hypothesis:  Changing <element> for <segment> will lift <primary metric> from <baseline> to <target>
 Why:         <qualitative/quantitative friction evidence>

@@ -5,21 +5,21 @@ description: "Builds rigorous business strategies, unit-economics and pricing mo
 
 # Business Strategy, Unit Economics, and Operations
 
-Replaces buzzword-heavy business advice with concrete unit economics, incentive analysis, executable SOPs, and decision-first memos. Pair with rule [`07-business-strategy-and-operations`](../../rules/07-business-strategy-and-operations.md) and audited equations in [`references/financial-and-unit-economics-formulas.md`](references/financial-and-unit-economics-formulas.md).
+Replaces buzzword-heavy business advice with concrete unit economics, incentive analysis, executable SOPs, and decision-first memos. Pair with rule [`07-business-strategy-and-operations`](../../rules/07-business-strategy-and-operations.md) and model assumptions in [`references/financial-and-unit-economics-formulas.md`](references/financial-and-unit-economics-formulas.md).
 
 ## 1. Unit Economics & Viability Diagnosis
 
 Before scaling any product, service, or operational initiative, compute and stress-test:
-- **Gross Margin per Unit**: `(Net Revenue - Direct COGS - Fulfillment - Payment/Platform Fees - Support Cost) / Net Revenue`
-- **Customer Acquisition & Payback**: `CAC = Total Sales & Marketing Spend / New Paying Customers`; `CAC Payback (months) = CAC / (Monthly ARPU * Gross Margin %)`
-- **LTV & Ratio**: `LTV = (ARPU * Gross Margin %) / Monthly Churn Rate` (or cohort cumulative contribution margin over 24–36 months). Flag immediately if `LTV:CAC < 3:1` or payback exceeds cash runway.
+- **Gross margin ratio** equals `(net revenue − COGS) / net revenue` under the stated accounting policy. **Contribution margin per unit** equals unit price less all variable unit costs, including applicable payment, fulfillment and support costs exactly once.
+- **Customer Acquisition & Payback**: `Blended CAC = allocated acquisition costs / new paying customers`. For stable positive monthly gross profit per customer, `CAC Payback (months) = CAC / (Monthly ARPU × gross margin ratio)`
+- **LTV & Ratio**: `Steady-state gross-profit LTV = (Monthly ARPU * Gross Margin Ratio) / Positive Monthly Customer Churn Rate` under constant rates. Alternatively report cumulative cohort contribution over a defined horizon, labeled separately. Treat `LTV:CAC = 3:1` as an illustrative ratio, validate cohort assumptions and flag payback beyond cash runway.
 - **Cash Conversion & Bottleneck**: Map working-capital float (days receivable vs inventory vs payable) and identify the single Theory-of-Constraints bottleneck limiting throughput today.
 
 ## 2. Pricing & Packaging Architecture
 
-1. Anchor pricing to **quantified customer value or pain avoided**, bounded below by fully loaded variable cost + target margin and laterally by the customer's real switching alternative.
+1. Anchor pricing to **quantified customer value or pain avoided**, using `unit variable cost / (1 − target contribution margin ratio)` as a reference for a target ratio below one and laterally by the customer's real switching alternative.
 2. Design clear 2–3 tier packaging (`Core / Growth / Enterprise` or `Standard / Turnkey`) around a value metric that scales naturally as customer value grows—without confusing 25-row feature checklists.
-3. Model sensitivity: *"If price increases +20%, how much conversion drop breaks even on contribution profit?"* (`Break-even volume change = -Delta_Price / (Contribution_Margin + Delta_Price)`).
+3. Model sensitivity: *"If price increases +20%, with fixed traffic, units per order and variable cost per unit, how much conversion drop breaks even on contribution profit?"* (`Break-even relative volume change = −relative price change / (initial contribution margin ratio + relative price change)` for positive starting and ending contribution).
 
 ## 3. One-Page Executive Decision Memo Template
 
@@ -34,7 +34,7 @@ Before scaling any product, service, or operational initiative, compute and stre
 - **SOP Structure**: `Purpose & Trigger -> Role/DRI -> Required Access/Tools -> Step-by-Step Actions -> Quality Check -> Failure Escalation -> Last Verified Date`.
 - **Vendor / Contract Pre-Review**: Check 3-year TCO (implementation, seats, usage overages, exit export cost), SLA uptime credits, data ownership/AI-training opt-out, termination-for-convenience, auto-renewal notice deadline, and indemnity caps. Always flag formal legal/CPA sign-off items clearly.
 
-- **Practitioner Traps & Fixes (`Cases 24 & 40`)**: Computing LTV on gross revenue or mixing annual ARPU with monthly churn inflates LTV `12x` while `CCC` working-capital float drains cash, and physical/F&B margins vanish on unmeasured `10–15%` spoilage + auto-renewing SaaS contracts—audit margin-adjusted cash float and practice `#54`/`#55` in [`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
+- **Practitioner Traps & Fixes (`Cases 24 & 40`)**: Annualizing only the numerator in a monthly LTV model inflates it `12×`. Using revenue in place of gross profit creates a separate error. Model working capital, actual spoilage and renewals—audit margin-adjusted cash float and practice `#54`/`#55` in [`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
 
 ## 5. Verification Checklist
 

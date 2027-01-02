@@ -1,22 +1,36 @@
 ---
 name: data-research-and-intelligence
-description: "Conducts rigorous quantitative data analysis, deep web and market intelligence (/browser), academic literature synthesis, citation verification, and executive reporting. Use when analyzing CSV/Excel/SQL datasets, researching competitors or vendors, verifying facts, or synthesizing multi-source intelligence reports."
+description: "Conducts rigorous quantitative data analysis, deep web and market research, academic literature synthesis, citation verification, and executive reporting. Use when analyzing CSV/Excel/SQL datasets, researching competitors or vendors, verifying facts, refreshing saved sources, researching new examples, or synthesizing multi-source intelligence reports."
 ---
 
 # Data Analysis, Deep Research, and Competitive Intelligence
 
-Produces decision-grade research and quantitative insights without fabricated citations, survivorship bias, or arithmetic hallucinations.
+Use this workflow to make a research decision traceable to the documents and data behind it.
 
 ## 1. Frame the Research Question & Evidence Schema
 
 1. Define the **exact decision** the research informs, the **evaluation criteria**, the **time horizon / freshness cutoff**, and the **source hierarchy** (Primary filings, peer-reviewed studies, official pricing/docs, raw datasets > reputable trade press > secondary blogs).
 2. Define a structured extraction schema upfront (columns, units, inclusion/exclusion rules, confidence tier) so multi-page or multi-agent research lands in comparable rows.
 
-## 2. Autonomous Web & Competitive Intelligence (`/browser` + Search)
+## 2. Find and verify evidence
 
-- Use `search_web` for broad factual discovery and primary doc lookup; delegate JS-rendered apps, multi-step onboarding funnels, interactive pricing calculators, and visual UX comparisons to the **`/browser` subagent**.
-- Instruct `/browser` to record exact URLs, access dates, tier constraints, hidden fees, and verbatim feature claims, and to mark gated/unreachable pages `BLOCKED / UNVERIFIED` rather than guessing.
-- Cross-check pivotal claims across **at least two independent sources** and note discrepancies explicitly instead of averaging them away.
+- For a recurring topic, start with the [source review guide](references/source-refresh.md). From the project root, run `python3 scripts/practice.py "topic" --brief` or open the [research index](../hardskills-accelerated-learning/assets/practice/index.html). Use only relevant notes. Check the original evidence and seek a source outside the saved list before making a current claim.
+- Distinguish a dated observation, a proposed adaptation and a measured result. If a source has changed, report what changed and which recommendation it affects. When updating the project, record the citation, scope and next review trigger.
+
+- When mapping or compressing many files, keep the source location for each relationship. Mark inferred links. Compare the summary with the original for missing negations, units, exceptions and date ranges before using it to make a decision.
+
+- Use available search tools or authorized sources. If an interactive page requires a browser, check access before continuing. Record any blocked page and which claim it leaves open. Never submit a form or start a trial just to check a price.
+- Open the original source and check the supporting passage. For a paper, verify the title, authors, year and persistent identifier, then check the population, comparison, outcome and limitations. Distinguish an abstract review from a full-text review.
+- Seek independent corroboration for pivotal claims. Trace repeated coverage back to its origin. When only one authority defines a fee or policy, identify that authority and flag the limits of any independent confirmation.
+- Record conflicting results separately. Compare dates, units, populations, regions, fees, tax treatment and plan conditions before drawing a conclusion.
+
+For each consequential claim, keep one evidence row. Use `unverified` for a missing primary passage and `modeled` for a calculation based on explicit assumptions.
+
+| Claim and scope | Source and location | Dates | Check and result | Remaining uncertainty |
+| --- | --- | --- | --- | --- |
+| What the decision depends on | URL or file, section, table or page | Effective date and date checked | Recalculation or independent comparison | What could change the decision |
+
+For a larger review, also record queries, search dates, databases, exclusions and coverage limits. See the [verification rule](../../rules/03-verification-and-truth.md).
 
 ## 3. Quantitative Data Analysis Hygiene (Spreadsheets, CSV, SQL, Python)
 
@@ -32,10 +46,10 @@ Deliver findings in an executive-ready **Artifact**:
 - **Structured Comparison Matrix or Summary Table** (every number tied to source + date)
 - **Methodology, Caveats & Open Unknowns** (what could flip the conclusion)
 
-- **Practitioner Trap & Fix (`Case 30`)**: One-to-many SQL `LEFT JOIN` fan-out silently inflates revenue, while blended averages hide segment declines (*Simpson's Paradox*)—assert pre/post-join row counts (`CTE` pre-aggregation) and stratify cohorts in [`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
+- **Check for double counting.** If one sale joins to three line items, summing the sale total after the join counts that sale three times. Aggregate at the intended level and reconcile the total against the sales table. Compare cohort results separately to detect composition effects. See [Case 30](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).
 
 ## 5. Verification Checklist
 
-- [ ] Every statistic, quote, URL, and citation verified against a real source (zero fabricated references)
+- [ ] Each reported finding has a supporting source, scope and date. Missing evidence is explicitly marked.
 - [ ] All arithmetic, row counts, and unit conversions verified programmatically
 - [ ] Facts, modeled estimates, and unverified gaps clearly distinguished

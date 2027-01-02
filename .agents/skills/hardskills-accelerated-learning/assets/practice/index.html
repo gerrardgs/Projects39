@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Practice library · Projects 39</title>
+  <link rel="stylesheet" href="library.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="sources.js"></script>
+  <script defer src="library.js"></script>
+</head>
+<body>
+  <header>
+    <strong>PROJECTS <span>39</span></strong>
+    <a href="../../references/practice-and-case-study-guide.md">Study guide &amp; sources</a>
+  </header>
+  <main>
+    <h1>Practice library</h1>
+    <p class="intro">Find a resource, try a Projects 39 exercise and check the related research.</p>
+    <noscript>Enable JavaScript for search, or read the study guide linked above.</noscript>
+    <div class="filters">
+      <label>Search<input id="search" type="search" placeholder="SQL, interviews, design…" autocomplete="off"></label>
+      <label>Source<select id="source"><option value="">All sources</option></select></label>
+      <label>Category<select id="group"><option value="">All categories</option></select></label>
+      <label>Evidence<select id="status"><option value="">All labels</option></select></label>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <details id="noteIndex">
+      <summary id="noteTotal">Research index</summary>
+      <p>Search the notes by keyword. The source, category and evidence filters apply to the resource list below.</p>
+      <div id="noteList"></div>
+    </details>
+    <div class="layout">
+      <section aria-label="Resource results">
+        <div class="bar">
+          <b role="status" id="count"></b>
+          <a id="skip" href="#plan">Go to exercise ↓</a>
+        </div>
+        <div id="results"></div>
+      </section>
+      <article id="plan" aria-labelledby="title" tabindex="-1" hidden>
+        <div class="bar"><span id="origin"></span><span id="label"></span></div>
+        <h2 id="title"></h2>
+        <p id="note"></p>
+        <a id="external" target="_blank" rel="noopener noreferrer"></a>
+        <hr>
+        <h3 id="topic"></h3>
+        <h4>Try it</h4>
+        <p id="task"></p>
+        <h4>Check your work</h4>
+        <p id="check"></p>
+        <div class="links">
+          <a id="skill"></a>
+          <a id="lab" href="../../../automation-and-personal-systems/references/automation-and-migration-lab.md" hidden>Automation lab and source checks</a>
+          <a id="casebook" href="../../../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md"></a>
+        </div>
+        <details id="research">
+          <summary id="reviewCount">Related research</summary>
+          <p>These examples relate to the exercise. Check the original sources again before relying on them.</p>
+          <div id="reviews"></div>
+          <a href="../../../data-research-and-intelligence/references/source-refresh.md">How to check for changes</a>
+        </details>
+        <button type="button" id="save">Save practice sheet ↓</button>
+      </article>
+    </div>
+    <footer>
+      <p id="date"></p>
+      <p>“Listed” means the directory named the resource. “Page found” records a page result. “Updated” marks a changed destination or public example. “Unconfirmed” needs a fresh check. “Name only” and “Local” use offline exercises.</p>
+      <p>Check access, costs and terms with the provider. External links open in a new tab.</p>
+    </footer>
+  </main>
+</body>
+</html>

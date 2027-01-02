@@ -32,7 +32,7 @@ Verify every contract with static analyzers (`Slither`, `Aderyn`), stateless fuz
 ## 4. Custody, Key Management & 2026 Regulatory Baseline
 
 - **Key Safety**: Hardware/MPC multisig + timelock for treasury and upgrade admin keys; zero private keys or mnemonics in `.env` on developer laptops without hardware signing (`Foundry` encrypted keystores / Ledger).
-- **Regulatory Reality Check (Late-2026)**: Flag **EU MiCA** (fully enforced across all 27 EU member states as of **July 1, 2026**—CASP licensing & ART/EMT reserve mandates), the **U.S. GENIUS Act** (takes effect January 18, 2027; federal/state payment stablecoin licensing, 1:1 short-term Treasury/cash reserves, BSA/AML, holder bankruptcy priority), FATF Travel Rule, and OFAC/sanctions screening—requiring specialized Web3 legal counsel sign-off before mainnet token/custody launch.
+- **Regulatory scope.** [MiCA Arts. 59–60 and 143](https://eur-lex.europa.eu/eli/reg/2023/1114/oj/eng) set the latest grandfathering endpoint at 1 July 2026, with earlier cutoffs possible. Check CASP authorization or eligibility and notification under Art. 60 for an already regulated institution. Check token issuance obligations separately. See [US effective dates and EU context](../../../docs/WORLD-STATE-2026-BASELINE.md). Have qualified counsel check payments, custody, sanctions and reporting obligations.
 
 - **Practitioner Trap & Fix (`Case 32`)**: First-depositor `1 wei` donation attacks drain unoffset vaults and `EIP-7702` breaks `tx.origin == msg.sender` EOA guards—enforce `ERC-4626` virtual-share offsets, TWAP staleness checks, and `100k` Foundry stateful invariant runs (`#53` in [`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md)).
 

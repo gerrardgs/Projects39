@@ -1,6 +1,6 @@
 # 07. Antigravity for Design Agencies & Production Studios
 
-How to turn Google Antigravity into a full-stack **Design Studio, Creative Post-Production House, Print/Packaging Pre-Press Desk, and Hardware/Event Production Command Center**—synthesizing **Projects 24** (design-to-code & media pipelines), **Projects 29** (deterministic 11-folder studio & anti-repetition registry), and Antigravity's native multimodal tools.
+Check client-specific media support, plugin availability and installed CLI versions before using these examples. This guide describes how to turn Google Antigravity into a full-stack **Design Studio, Creative Post-Production House, Print/Packaging Pre-Press Desk, and Hardware/Event Production Command Center**—synthesizing **Projects 24** (design-to-code & media pipelines), **Projects 29** (deterministic 11-folder studio & anti-repetition registry), and Antigravity's native multimodal tools.
 
 ---
 
@@ -8,17 +8,17 @@ How to turn Google Antigravity into a full-stack **Design Studio, Creative Post-
 
 | Design Discipline | Antigravity Setup & Tools | High-Leverage Studio Trick |
 | :--- | :--- | :--- |
-| **UI/UX & Interactive Prototypes** | `digital-design-and-prototyping` skill + Generative UI (`<agent-embed>`) + `/browser` | Skip static wireframes: generate a live light/dark interactive HTML prototype with all 9 states (`loading`, `empty`, `error`, `focus`, `360px` mobile) and let `/browser` verify layout & WCAG contrast automatically. |
+| **UI/UX & Interactive Prototypes** | `digital-design-and-prototyping` skill + Generative UI (`<agent-embed>`) + `/browser` | Skip static wireframes: generate a live light/dark interactive HTML prototype and test loading, empty, error and keyboard focus states across device widths. Verify measured contrast and manual keyboard access separately. |
 | **Design Systems & Figma / Canva Sync** | Marketplace **Figma** & **Canva** plugins + DTCG design tokens | Read exact Figma variables/frames via MCP instead of eyeballing screenshots; compile semantic tokens once and verify every foreground/background contrast pair mathematically in Python/Node. |
 | **Brand, Graphic & Deck Systems** | `brand-graphic-and-print-design` skill + `image-generator` (Nano Banana) + clean inline SVG | Lock an Identity Brief (3 personality dials + "Not Like" list + licensed font trio) in `01_rules/` so every deck, social card, and illustration stays visually cohesive. |
-| **Print & Packaging Pre-Press** | `brand-graphic-and-print-design` skill + sandbox Python/Ghostscript/ImageMagick preflight | Have the agent audit PDF page boxes (`TrimBox`, `BleedBox >= 3mm`), effective image PPI (`>= 300`), `100% K` body text/barcodes, and overprint dielines *before* uploading to the print house. |
+| **Print & Packaging Pre-Press** | `brand-graphic-and-print-design` skill + sandbox Python/Ghostscript/ImageMagick preflight | Have the agent audit PDF page boxes, effective resolution, black ink and overprint against the printer's job ticket. Example targets include 3 mm of bleed beyond trim and 300 ppi at final size. Verify barcode legibility *before* uploading to the print house. |
 | **3D, CAD & Enclosures** | `hardware-electronics-and-engineering` + Marketplace **CAD and Simulation** plugin + headless `blender -b` | Render parametric CAD parts, PCBs, DXF drawings, and live 3D sidecar previews directly inside Antigravity while verifying mechanical fit tolerances (`mm`). |
 
 ---
 
 ## 2. Running a Deterministic Media & Motion Production Studio (Projects 29 Architecture)
 
-Creative teams often lose hours to lost assets, unverified claims, inconsistent audio loudness, and repetitive videos that look identical week after week. Solve all four with the **11-Folder Self-Contained Production Studio**:
+Creative teams often lose hours to lost assets, unverified claims, inconsistent audio loudness, and repetitive videos that look identical week after week. Use the following 11-folder layout to track assets, evidence and checks across releases.
 
 ```text
 studio/
@@ -42,10 +42,10 @@ studio/
 
 ### Five Studio Multiplier Tricks in Antigravity
 
-1. **Multimodal Timeline Critique**: Drop rough cuts (`.mp4`), contact sheets (`.png`), audio bounces (`.wav`), or multi-page decks (`.pdf`) directly into Antigravity chat. Ask for a timecoded critique of pacing stalls, safe-zone collisions, caption typos, and audio masking (`StartTime`/`EndTime` + `FPS` windowing lets the agent inspect exact transitions frame by frame).
-2. **Headless Creative CLI Engines**: Let Antigravity drive `ffmpeg`, `ffprobe`, `blender --background`, `inkscape --export-type=pdf`, `sharp`/`magick`, and `libreoffice --headless` inside the terminal sandbox—turning 40 minutes of manual export clicking into a 4-second reproducible script.
+1. **Multimodal Timeline Critique**: Drop rough cuts (`.mp4`), contact sheets (`.png`), audio bounces (`.wav`), or multi-page decks (`.pdf`) directly into Antigravity chat. Ask for a timecoded critique of pacing stalls, safe-zone collisions, caption typos, and audio masking (sampled previews can miss single frames, so inspect critical cuts frame by frame in the source).
+2. **Headless Creative CLI Engines**: Let Antigravity drive [FFmpeg](https://ffmpeg.org/ffmpeg-filters.html#ebur128-1), `ffprobe`, `blender --background`, `inkscape --export-type=pdf`, `sharp`/`magick`, and `libreoffice --headless` inside the terminal sandbox. Measure the actual export time and compare outputs.
 3. **Parallel Multi-Channel Versioning via `/swarm` or `run_workflow`**: Once Master `001` passes Gate 7 QC, fan out parallel workers to generate localized subtitle packs (`.srt`/`.vtt`), channel-native distribution copy (YouTube, Reels, TikTok, LinkedIn, X, newsletter), and multi-aspect-ratio framing checks simultaneously.
-4. **Objective Mastering Sign-Off (`ebur128` + `ffprobe`)**: Never ship an audio or video master by ear or laptop speakers alone. Have the agent run `ffmpeg -nostats -i master.mp4 -af ebur128=peak=true -f null -` and fail any export outside target integrated LUFS (`-14` music / `-16` mobile video & stereo podcast / `-23` broadcast) or exceeding `-1.0 dBTP` true peak.
+4. **Mastering checks** — Confirm stream order with `ffprobe`. Run `ffmpeg -nostats -i master.mp4 -map 0:a:0 -af ebur128=peak=true -f null -` on the first audio track and repeat for each required mix. Compare integrated LUFS and true peak against the destination's delivery specification. Bare `ebur128` leaves peak measurement disabled. Normalization targets such as –14, –16 and –23 LUFS serve different contexts and require a delivery-specific tolerance and peak ceiling.
 5. **Gemini Generative Media Integration**: Pair local deterministic pipelines with installed Gemini media skills (`gemini-api-cli` / `gemini-omni-flash-api` / `image-generator`) for rapid storyboard frames, reference B-roll ideation, voice/music drafts, and video pre-processing—always logging provenance and required disclosures cleanly in `06_assets/LICENSES.md`.
 
 ---

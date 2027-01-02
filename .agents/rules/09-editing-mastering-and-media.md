@@ -17,9 +17,9 @@ description: "Activate for text/copy editing, proofreading, photo retouching, vi
 ## 2. Objective mastering standards (measure, never guess)
 
 - **Audio Mastering**: Verify integrated loudness, short-term dynamics, true peak, phase/mono compatibility, and head/tail silence with objective meters (`ffmpeg ebur128` or DAW meters):
-  - Streaming music baseline: target around `-14 LUFS` integrated (or album-dynamics target), **`<= -1.0 dBTP` true peak** (up to `-2.0 dBTP` for lossy transcoding headroom).
-  - Podcasts / spoken stereo & mobile video: **`-16 LUFS` integrated**, **`<= -1.0 dBTP`** (mono podcasts often `-19 LUFS`).
-  - Broadcast TV (EBU R128 / ATSC A/85): **`-23 LUFS` / `-24 LKFS`**, **`<= -1.0` to `-2.0 dBTP`**.
+  - Spotify Normal playback references `-14 LUFS`. Spotify recommends peaks below `-1 dBTP` or below `-2 dBTP` when mastered louder than `-14 LUFS`. Verify each service separately.
+  - Example house targets for podcasts, spoken stereo and mobile video include **`-16 LUFS` integrated**, **`<= -1.0 dBTP`** (mono podcasts often `-19 LUFS`).
+  - EBU R 128 uses `-23 LUFS` and `≤ -1 dBTP`. For ATSC A/85 without a prior agreement or metadata, target `-24 LKFS` with peaks below `-2 dBTP`. Check the broadcaster’s delivery specification.
 - **Video & Color Mastering**: Verify exact frame count/duration (`frame = f(t)`), color space tags (`BT.709` SDR vs `BT.2100` PQ/HLG HDR), safe title zones (avoiding Reels/TikTok/Shorts UI overlays), caption sync (`.srt`/`.vtt`), text contrast (`>= 4.5:1`), and flash safety (`<= 3` flashes/sec, WCAG 2.3.1).
 - **Photo & Graphic Mastering**: Export in target color profile (`sRGB` for web, documented ICC/CMYK + bleed for print), strip unintended GPS/serial EXIF privacy leaks, and preserve required licensing/C2PA disclosures.
 

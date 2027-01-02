@@ -10,9 +10,9 @@ description: "Universal craft and anti-slop standards across code, prose, busine
 Generic AI output ("slop") wastes human attention and erodes trust. Eliminate it before delivering:
 
 - **Prose & business writing**: Ban empty throat-clearing ("In today's fast-paced world", "It's important to note", "Delve into", "Unlock the power of", "Game-changer"). Lead with the conclusion, decision, or concrete fact in the first sentence.
-- **Data & claims**: Never invent illustrative percentages, fake case studies, placeholder testimonials, or unverified industry benchmarks. Use verified figures with sources, or explicit formulas variables (`CAC = Ad Spend / New Customers`) the user fills with real numbers.
+- **Data & claims**: Source empirical claims. Mark teaching examples as hypothetical and state the inputs. Never present fictional testimonials or benchmarks as evidence. For acquisition cost, divide attributable acquisition spending by customers acquired over the matching period. Flag a zero denominator.
 - **Design & UI**: Every button, filter, state (loading, empty, error, focus-visible, mobile), and chart axis must serve a clear user task and meet WCAG 2.2 AA contrast (`4.5:1` body text, `3:1` UI components). Never use decorative chrome without purpose.
-- **Code**: Small functions with one level of abstraction, explicit types, clear domain names, cyclomatic complexity `<= 10`, nesting depth `<= 3`, and comments that explain *why* rather than restating *what*.
+- **[Clean code](../skills/software-development-lifecycle/references/clean-code-fundamentals.md).** Use explicit types, names that reveal intent and units, and focused functions. Explain non-obvious decisions in comments. Keep the project limits of cyclomatic complexity `<= 10` and nesting depth `<= 3`. Verify behavior at boundaries.
 
 ## 2. Structure for immediate human action
 

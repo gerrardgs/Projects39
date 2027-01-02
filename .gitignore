@@ -12,6 +12,13 @@ Thumbs.db
 *.key
 *credentials*.json
 
+# Local verification tools
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+
 # Temporary scratch & logs
 /tmp/
 *.log

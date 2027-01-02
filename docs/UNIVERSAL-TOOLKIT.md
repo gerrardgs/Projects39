@@ -1,16 +1,20 @@
 # Universal Cross-Domain Toolkit & Marketplace Catalog
 
-A verified catalog of **official tools, CLIs, open-source engines, MCP integrations, and Google Antigravity Marketplace plugins** across every discipline in **Projects 39**.
+A directory of software and integration candidates. Verify exact versions, licenses, permissions and costs before use.
 
-> **Adoption Guardrail ([R-01](../.agents/rules/01-core-principles.md) & [R-04](../.agents/rules/04-security-privacy-and-safety.md))**: Inclusion here is a verified starting directory, not a mandate to add bloat. Prefer **built-in standard libraries and tools already in the user's workspace** first. Before adopting any new external package, SaaS, or MCP server, verify its exact registry/publisher identity (preventing slopsquatting), license compatibility, maintenance health, privacy/data-training terms, and clean exit/export path.
+> **Adoption Guardrail ([R-01](../.agents/rules/01-core-principles.md) & [R-04](../.agents/rules/04-security-privacy-and-safety.md))**: Inclusion here is a starting directory, not a mandate to add bloat. Prefer **built-in standard libraries and tools already in the user's workspace** first. Before adopting any new external package, SaaS, or MCP server, verify its exact registry/publisher identity (preventing slopsquatting), license compatibility, maintenance health, privacy/data-training terms, and clean exit/export path.
 
 ---
 
+For practice resources, use the [browser library](../.agents/skills/hardskills-accelerated-learning/assets/practice/index.html) or [offline terminal search](../scripts/practice.py). Use `python3 scripts/practice.py "Docker" --brief` to find related evidence and check the [source review guide](../.agents/skills/data-research-and-intelligence/references/source-refresh.md) before choosing a tool.
+
+For Rust Anything, Agency Agents, n8n, Make and Zapier, see the [automation lab](../.agents/skills/automation-and-personal-systems/references/automation-and-migration-lab.md). It separates tool discovery from installation and includes an offline check for duplicate events.
+
 ## 1. Google Antigravity Surfaces & Official/Partner Marketplace Plugins
 
-Verified against the live **Google Antigravity Agent Marketplace** catalog (`Plugins -> Marketplace`):
+The following names and IDs are search leads. Their availability is unverified in the current account.
 
-| Domain Shelf | Verified Plugins & Catalog Identifiers | Primary Use Case |
+| Domain Shelf | Candidate Plugins & Catalog Identifiers | Primary Use Case |
 | :--- | :--- | :--- |
 | **Google Workspace** | **Google Drive** (`antigravity-plugins-official/plugin/gdrive`), **Google Docs** (`.../gdocs`), **Google Sheets** (`.../gsheets`), Gmail & Calendar integrations | Live document drafting, spreadsheet modeling, file search, and schedule ops |
 | **Build with Google** | **Google Developer Knowledge** (`antigravity-plugins-official/plugin/google-developer-knowledge`), **Gemini API**, **Firebase**, **Flutter**, **Android CLI**, **Chrome DevTools** | Official upstream docs MCP, multimodal Gemini CLI/SDK, mobile/web builds, live DOM/a11y/perf debugging |
@@ -28,7 +32,7 @@ Verified against the live **Google Antigravity Agent Marketplace** catalog (`Plu
 
 Tools that AI agents can drive deterministically inside the terminal sandbox to verify real outputs:
 
-| Domain | Verified CLI / Engine Tools |
+| Domain | Candidate CLI / Engine Tools |
 | :--- | :--- |
 | **Video, Audio & Loudness** | [FFmpeg & `ffprobe`](https://ffmpeg.org/) (`ebur128`, `loudnorm`, `astats`), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (local timestamped speech-to-text), [SoX](https://sourceforge.net/projects/sox/), [MediaInfo](https://mediaarea.net/en/MediaInfo), [Shaka Packager](https://github.com/shaka-project/shaka-packager), [c2patool](https://github.com/contentauth/c2patool) |
 | **3D, Vector, Raster & Print** | [Blender (`blender --background`)](https://www.blender.org/), [Inkscape CLI](https://inkscape.org/), [sharp](https://sharp.pixelplumbing.com/), [ImageMagick (`magick`)](https://imagemagick.org/), [ExifTool](https://exiftool.org/), [Ghostscript (`gs`)](https://www.ghostscript.com/), [Poppler (`pdfinfo`, `pdftotext`, `pdftoppm`)](https://poppler.freedesktop.org/) |
@@ -50,39 +54,37 @@ Tools that AI agents can drive deterministically inside the terminal sandbox to 
 
 ---
 
-## 4. Enterprise Tech Radar & Self-Hosted Open-Source SaaS Replacement Matrix (`2026 License-Audited`)
+## 4. Enterprise Tech Radar & Self-Hosted Open-Source SaaS Replacement Matrix (License Review Needed)
 
 Before adopting any trending repository or replacing commercial SaaS with self-hosted open source (`r/selfhosted`), run a **4-Check Tech Radar Gate (`Adopt / Trial / Assess / Hold`)**:
-1. **License & Legal Fit (`SPDX`)**: Distinguish true OSI-permissive open source (`MIT`, `Apache-2.0`, `PostgreSQL`, `BSD`) from copyleft (`AGPLv3`) and source-available *fair-code* (`Sustainable Use License`—restricts commercial white-labeling/resale).
+1. **License & Legal Fit (`SPDX`)**: Distinguish permissive open source (`MIT`, `Apache-2.0`, `PostgreSQL`, `BSD`) from copyleft open source (`AGPLv3`) and source-available *fair-code* (`Sustainable Use License`—restricts commercial white-labeling/resale).
 2. **Production Vitality & Security**: Verify recent commit/release cadence, maintainer bus-factor (`> 2` active maintainers), [`OSV.dev`](https://osv.dev/) vulnerability history, and unfiltered workplace failure reports on **[Hacker News](https://news.ycombinator.com/)** and **`r/ExperiencedDevs`**.
 3. **Enterprise Governance**: Confirm `OIDC/SAML SSO`, `RBAC`, audit logs, and clean data export (`SQL`, `Parquet`, `Markdown`, `JSON`).
 4. **Honest Day-2 Ops TCO**: Include VPS/cloud compute + automated encrypted off-site backups + patching/on-call hours before claiming `"free vs SaaS"`.
 
-| Enterprise Need | Commercial SaaS Baseline | Audited Self-Hosted / Open-Source Alternatives | License Model | Key 2026 Architecture Trade-Off |
+| Enterprise Need | Commercial SaaS Baseline | Self-hosted candidates | License examples to confirm per release | Key 2026 Architecture Trade-Off |
 | :--- | :--- | :--- | :--- | :--- |
 | **Observability & APM** | Datadog, New Relic, Grafana Cloud | **[OpenTelemetry](https://opentelemetry.io/)** + **[SigNoz](https://signoz.io/)**, **[Grafana](https://grafana.com/)** + **[Prometheus](https://prometheus.io/)**, **[Perses](https://perses.dev/)**, **[Vector](https://vector.dev/)** / **[Fluent Bit](https://fluentbit.io/)** | `Apache-2.0` / `MIT` core / `AGPLv3` | `SigNoz` unifies traces/metrics/logs on one ClickHouse store (simpler than 4-part LGTM); `Perses` enables GitOps dashboards-as-code |
 | **Workflow & AI Automation** | Zapier, Make, Workato | **[Activepieces](https://www.activepieces.com/)**, **[Windmill](https://www.windmill.dev/)**, **[Kestra](https://kestra.io/)**, **[n8n](https://n8n.io/)** | `MIT` / `AGPLv3` / `Apache-2.0` / *Fair-Code* | `Activepieces` (`MIT`) & `n8n` excel at visual/chat ops; `Windmill` (`Python/TS/Go` + RBAC) & `Kestra` (YAML) win for code/GitOps teams |
 | **Relational DB & BaaS** | Managed Cloud DBs, Firebase | **[PostgreSQL](https://www.postgresql.org/)**, **[Supabase](https://supabase.com/)**, **[PocketBase](https://pocketbase.io/)**, **[Appwrite](https://appwrite.io/)** | `PostgreSQL` / `Apache-2.0` / `MIT` / `BSD-3` | `PostgreSQL` (`+ pgvector`) is the gold standard; `PocketBase` packs SQLite+Auth+Realtime in 1 Go binary for lean internal/edge apps |
 | **BI & Work Dashboards** | Tableau, Looker, PowerBI | **[Apache Superset](https://superset.apache.org/)**, **[Metabase](https://www.metabase.com/)**, **[Evidence.dev](https://evidence.dev/)** | `Apache-2.0` / `AGPLv3` / `MIT` | `Evidence.dev` versions dashboards as pure Markdown + SQL in Git; `Metabase` gives non-technical teams instant visual exploration |
-| **Private LLM & AI Gateway** | Cloud-only Chat / API SaaS | **[vLLM](https://docs.vllm.ai/)**, **[llama.cpp](https://github.com/ggml-org/llama.cpp)**, **[Ollama](https://ollama.com/)**, **[Open WebUI](https://openwebui.com/)**, **[LiteLLM](https://www.litellm.ai/)** | `Apache-2.0` / `MIT` | `vLLM` maximizes multi-user GPU throughput; `llama.cpp`/`Ollama` dominate Apple Silicon/workstations; `LiteLLM` unifies budget caps |
+| **Private LLM & AI Gateway** | Cloud-only Chat / API SaaS | **[vLLM](https://docs.vllm.ai/)**, **[llama.cpp](https://github.com/ggml-org/llama.cpp)**, **[Ollama](https://ollama.com/)**, **[Open WebUI](https://openwebui.com/)**, **[LiteLLM](https://www.litellm.ai/)** | Mixed. Check [Open WebUI branding conditions from 0.6.6](https://docs.openwebui.com/license/) separately. | `vLLM` maximizes multi-user GPU throughput; `llama.cpp`/`Ollama` dominate Apple Silicon/workstations; `LiteLLM` unifies budget caps |
 | **Identity, SSO & Secrets** | Auth0, Okta, 1Password Teams | **[Keycloak](https://www.keycloak.org/)**, **[Vaultwarden](https://github.com/dani-garcia/vaultwarden)** / **[Bitwarden](https://bitwarden.com/)** | `Apache-2.0` / `GPL-3.0` | `Keycloak` provides full enterprise `OAuth 2.1`, `OIDC`, `SAML`, and `WebAuthn/Passkeys` without per-MAU pricing cliffs |
-| **Self-Hosted PaaS & Proxy** | Heroku, Render, Vercel Pro | **[Coolify](https://coolify.io/)**, **[Dokploy](https://dokploy.com/)**, **[Caddy](https://caddyserver.com/)**, **[Traefik](https://traefik.io/)** | `Apache-2.0` | Git-push preview deployments, automatic Let's Encrypt TLS, and Docker/Compose rollbacks on commodity VPS/bare-metal |
+| **Self-Hosted PaaS & Proxy** | Heroku, Render, Vercel Pro | **[Coolify](https://coolify.io/)**, **[Dokploy](https://dokploy.com/)**, **[Caddy](https://caddyserver.com/)**, **[Traefik](https://traefik.io/)** | Mixed. [Traefik core uses MIT](https://github.com/traefik/traefik/blob/master/LICENSE.md). Check other projects and editions separately. | Git-push preview deployments, automatic Let's Encrypt TLS, and Docker/Compose rollbacks on commodity VPS/bare-metal |
 | **Projects, Wiki & Docs** | Jira, Notion, Google Docs/Drive | **[Plane](https://plane.so/)**, **[Outline](https://www.getoutline.com/)**, **[Nextcloud](https://nextcloud.com/)**, **[Paperless-ngx](https://docs.paperless-ngx.com/)** | `AGPLv3` / `BSL` / `GPL-3.0` | Sovereign on-prem collaboration + OCR searchable invoice/contract archiving (`Paperless-ngx`) for strict privacy jurisdictions |
 | **Search, Web Analytics & Errors** | Algolia, GA4, Sentry SaaS | **[Meilisearch](https://www.meilisearch.com/)**, **[Umami](https://umami.is/)**, **[Plausible](https://plausible.io/)**, **[GlitchTip](https://glitchtip.com/)** | `MIT` / `AGPLv3` | Cookie-free GDPR/UU-PDP-friendly analytics (`Umami`) and lightweight Sentry-SDK-compatible error tracking (`GlitchTip`) |
 
 ---
 
-## 5. Late-2026 Critical Protocol & Toolchain Updates ("Current Needs Across All Tools")
+## 5. Protocol and toolchain choices
 
-1. **Model Context Protocol (`MCP 2026-07-28` Stateless & `OAuth 2.1` Baseline)**:
-   - **Transports**: Use **`stdio`** for local subprocesses (env-scoped credentials) and **`Streamable HTTP`** (`/mcp`) for remote servers (legacy stateful HTTP+SSE is deprecated; core requests are stateless with mandatory server capability discovery & Multi Round-Trip Requests `MRTR`).
-   - **Remote Security**: Remote HTTP MCP servers act strictly as **OAuth 2.1 Resource Servers** enforcing **`PKCE`**, **[`RFC 9728`](https://www.rfc-editor.org/rfc/rfc9728)** (*Protected Resource Metadata*), and **[`RFC 8707`](https://www.rfc-editor.org/rfc/rfc8707)** (*Resource Indicators* binding tokens to the exact target MCP endpoint).
-   - **Interactive UI**: Pair tool outputs with **`SEP-1865` MCP Apps (`ui://`)** or Antigravity **Generative UI** when interactive visual inspection beats raw JSON dumps.
-2. **The Open AI Context Triad (`AGENTS.md` + `SKILL.md` + `/llms.txt`)**:
-   - **`AGENTS.md`**: Root workspace operating contract for internal coding & knowledge agents (`< 200` lines).
-   - **`.agents/skills/<name>/SKILL.md`**: On-demand progressive-disclosure domain playbooks ([`agentskills.io`](https://agentskills.io/specification)).
-   - **`/llms.txt` ([`llmstxt.org`](https://llmstxt.org/))**: Root website index exposing clean `.md` documentation URLs to external AI assistants and search agents without HTML nav noise.
-3. **High-Velocity Default Toolchains (2026 Production Standard)**:
+1. **Model Context Protocol.** Confirm the version and supported features on both ends before using these [2026-07-28 specifications](https://modelcontextprotocol.io/specification/2026-07-28).
+   - The standard [transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports) include local `stdio` and Streamable HTTP. Use the endpoint supplied by the server operator.
+   - Protocol [authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) is optional. For protected services, require enforced server access controls. For HTTP clients using the authorization specification, check PKCE, [protected resource metadata](https://www.rfc-editor.org/rfc/rfc9728) and [resource indicators](https://www.rfc-editor.org/rfc/rfc8707). Verify which account has access using a harmless read.
+   - Verify client support before depending on an interactive MCP App. Provide a readable fallback.
+2. **Instruction files.** Verify discovery of the repository’s `AGENTS.md` and [skills](https://agentskills.io/specification). [llms.txt](https://llmstxt.org/) is a separate proposal for public websites.
+3. **Examples to evaluate in your environment**
+
    - **Python**: `uv` (`uv run`, `uv.lock`, PEP 723 inline script metadata) + `Ruff` (lint + format).
    - **TypeScript / Web**: `Biome` (or `Oxlint`) + `Vite` (`Rolldown`) + native Node TypeScript execution & `node --test` + `Playwright`.
-   - **Data Analytics**: Embedded `DuckDB` + `Polars` + `Parquet` / `Apache Iceberg` first before provisioning distributed Spark clusters on `< 100 GB` workloads.
+   - **Data Analytics**: Benchmark DuckDB or Polars with representative data, joins, memory limits and concurrency before provisioning a cluster.

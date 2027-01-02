@@ -14,14 +14,14 @@ Protects the biological engine behind every creative, technical, and physical ac
 
 ## 2. Workstation, Studio & Physical Job Ergonomics (RSI & Fatigue Prevention)
 
-- **Visual & Desk Geometry**: Top third of primary monitor at or slightly below eye level at `~50–75 cm` arm's-length viewing distance; wrists neutral/straight (elbows `~90–100 deg`, shoulders relaxed); feet supported flat; follow the **20-20-20 ocular rule** (every 20 min look 20 feet / 6 meters away for 20 seconds) plus micro-posture shifts every 45–60 minutes.
-- **Physical / Trade / Lab Ergonomics**: Neutral spine lifting close to center of gravity, hearing protection above `85 dBA` sustained exposure (`NIOSH`), task lighting without glare, and scheduled hydration/thermal breaks.
+- **Display and desk.** [OSHA](https://www.osha.gov/etools/computer-workstations/components/monitors) gives a general viewing distance of 50–100 cm. Adjust text size, glare, monitor height and distance for comfortable vision and neutral posture. Support feet and wrists and vary posture regularly.
+- **Noise and physical work.** Assess actual exposure. The [NIOSH occupational recommendation](https://www.cdc.gov/niosh/bulletin/2016/noise.html) uses 85 dBA averaged over eight hours with a 3 dB exchange rate. Reduce noise at its source, limit exposure and use appropriate hearing protection. Follow the workplace safety plan for lifting and heat.
 
 ## 3. Cognitive Pacing, Sleep & Burnout Recovery
 
-- **Focus Blocks (practical heuristic, not a proven 90-minute biological work cycle)**: Cap intense high-cognitive blocks at `60–90 minutes` followed by `10–15 minutes` of true off-screen physiological reset (walk, daylight, hydration—not doomscrolling another screen!).
-- **Circadian Anchors**: Consistent wake window (`+/- 30–45 min`), morning outdoor daylight exposure, caffeine cutoff `8–10 hours` before sleep target, cool/dark sleep environment, and wind-down buffer off high-arousal work.
-- **Burnout Triage**: Distinguish *acute tiredness* (cured by 2 nights of sleep) from *systemic burnout* (chronic cynicism, cognitive fog, boundary collapse -> requires workload scope pruning, single-tasking WIP caps, and clinical check-in if persistent).
+- **Focus Blocks (practical heuristic, not a proven 90-minute biological work cycle)**: Try limiting intense high-cognitive blocks at `60–90 minutes` followed by `10–15 minutes` of true off-screen physiological reset (walk, daylight, hydration—not doomscrolling another screen!).
+- **Example routine to individualize**: Consistent wake window (`+/- 30–45 min`), morning outdoor daylight exposure, caffeine cutoff `8–10 hours` before sleep target, cool/dark sleep environment, and wind-down buffer off high-arousal work.
+- **Fatigue and burnout.** Recovery varies. A fixed number of nights cannot diagnose burnout or guarantee recovery. [WHO](https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon) describes burnout in the context of chronic workplace stress. Discuss workload, rest and support. Seek clinical assessment for persistent, worsening or unexplained fatigue.
 
 ## 4. High-Signal Medical Appointment Prep Sheet
 
@@ -30,7 +30,7 @@ Help users get more from a short doctor visit by organizing a 1-page note:
 2. **Symptom Timeline** (`Onset date | Trigger | Severity 1-10 | What improves/worsens it`)
 3. **Current Medications, Supplements, Allergies & Relevant Vitals/Labs**
 
-- **Practitioner Trap & Fix (`Case 39`)**: Treating doomscrolling on a phone as a "break" between 12-hour screen marathons accelerates burnout and ocular/wrist strain—cap focus blocks at `60–90m` followed by `10–15m` true off-screen daylight/movement resets ([`docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md`](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md)).
+- **[Case 39](../../../docs/ROADMAP-MASTERY-PRACTICE-AND-CASEBOOK.md).** Try breaks away from the screen. Adjust timing for symptoms, task demands and the work environment.
 
 ## 5. Verification Checklist
 

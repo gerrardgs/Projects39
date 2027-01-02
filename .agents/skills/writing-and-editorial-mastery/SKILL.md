@@ -20,6 +20,8 @@ Never flatten an author's manuscript with a surprise full rewrite. Confirm or ex
 
 ## 2. The High-Craft Prose Checklist
 
+- For short, answer-first replies, lead with the decision and keep any condition that could reverse it in the same sentence. Cut repetition before cutting evidence, attribution, warnings or next steps. Compare the result with the source for changes in certainty.
+
 - **Lead with tension or insight**: Cut the first paragraph if it merely warms up the throat before saying something real in Paragraph 2.
 - **Vary sentence cadence**: Mix short punchy declarations (`5–8` words) with well-built medium sentences (`15–22` words) so paragraphs breathe naturally when read aloud.
 - **Replace abstractions with specifics**: Swap *"significant operational improvements"* for *"cut invoice turnaround from 11 days to 4 hours"*.
